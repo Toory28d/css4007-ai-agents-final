@@ -1,0 +1,307 @@
+{
+  "count": 30,
+  "routing_accuracy": 0,
+  "clarification_accuracy": 0.8333333333333334,
+  "results": [
+    {
+      "id": "T-EVAL-001",
+      "status": "failed",
+      "expected_team": "Billing",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200002533-c1d20df1-dccd-48cd-b37e-e86be11b88ad.jsonl"
+    },
+    {
+      "id": "T-EVAL-002",
+      "status": "failed",
+      "expected_team": "Technical",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200002599-6931333a-bee2-4f99-b543-fb83354d39b1.jsonl"
+    },
+    {
+      "id": "T-EVAL-003",
+      "status": "failed",
+      "expected_team": "Security",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200002630-f4471adb-711d-4789-a17a-b0bcc7d8c3c4.jsonl"
+    },
+    {
+      "id": "T-EVAL-004",
+      "status": "failed",
+      "expected_team": "Accounts",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200002662-7906ed5a-07ea-421a-aee2-4294e5fc2647.jsonl"
+    },
+    {
+      "id": "T-EVAL-005",
+      "status": "failed",
+      "expected_team": "Product",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200002804-fb296d1b-fc17-4fb8-a4a9-134f72f8c700.jsonl"
+    },
+    {
+      "id": "T-EVAL-006",
+      "status": "failed",
+      "expected_team": null,
+      "actual_team": null,
+      "expected_clarification": true,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200002968-dcee8ea6-df2b-4342-87e4-8bc5f2cb3b8f.jsonl"
+    },
+    {
+      "id": "T-EVAL-007",
+      "status": "failed",
+      "expected_team": "Billing",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003044-243339c4-1913-4332-b05a-84687a82a94d.jsonl"
+    },
+    {
+      "id": "T-EVAL-008",
+      "status": "failed",
+      "expected_team": "Technical",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003088-5b22cfc2-4afc-4bc7-a9a0-154b1db91eef.jsonl"
+    },
+    {
+      "id": "T-EVAL-009",
+      "status": "failed",
+      "expected_team": "Security",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003133-3746a646-8206-4dfa-8ae0-e3f17d790ae6.jsonl"
+    },
+    {
+      "id": "T-EVAL-010",
+      "status": "failed",
+      "expected_team": "Accounts",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003169-03d827ad-e1c2-4aaf-b77c-4adb21933d87.jsonl"
+    },
+    {
+      "id": "T-EVAL-011",
+      "status": "failed",
+      "expected_team": "Product",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003212-3fd438f2-b8d6-4605-aed5-2022a96e0c1a.jsonl"
+    },
+    {
+      "id": "T-EVAL-012",
+      "status": "failed",
+      "expected_team": null,
+      "actual_team": null,
+      "expected_clarification": true,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003255-9db74ad6-658e-4f66-be20-ed32928b0501.jsonl"
+    },
+    {
+      "id": "T-EVAL-013",
+      "status": "failed",
+      "expected_team": "Billing",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003285-9a45c895-91f3-4e6d-8b7b-d340fb01db97.jsonl"
+    },
+    {
+      "id": "T-EVAL-014",
+      "status": "failed",
+      "expected_team": "Technical",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003326-1e09bf3d-3974-4bd9-aa3a-b8ea27e6442a.jsonl"
+    },
+    {
+      "id": "T-EVAL-015",
+      "status": "failed",
+      "expected_team": "Security",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003363-ac0347f8-647f-4152-a95e-b617db0b7a85.jsonl"
+    },
+    {
+      "id": "T-EVAL-016",
+      "status": "failed",
+      "expected_team": "Accounts",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003410-a955d991-4d9e-4ad8-983b-e1b7b08265b8.jsonl"
+    },
+    {
+      "id": "T-EVAL-017",
+      "status": "failed",
+      "expected_team": "Product",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003455-dbd50355-3a41-41a4-8d65-8f9bee91fc7c.jsonl"
+    },
+    {
+      "id": "T-EVAL-018",
+      "status": "failed",
+      "expected_team": null,
+      "actual_team": null,
+      "expected_clarification": true,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003504-321527d5-3ab3-4968-83d1-bdabbed7e216.jsonl"
+    },
+    {
+      "id": "T-EVAL-019",
+      "status": "failed",
+      "expected_team": "Billing",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003551-13ffc54e-4cd6-4f36-abc5-699494ce484b.jsonl"
+    },
+    {
+      "id": "T-EVAL-020",
+      "status": "failed",
+      "expected_team": "Technical",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003581-5166518d-c68b-477b-a83d-f795b104e48e.jsonl"
+    },
+    {
+      "id": "T-EVAL-021",
+      "status": "failed",
+      "expected_team": "Security",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003630-126543d7-c575-45e5-a625-4b8d034379b8.jsonl"
+    },
+    {
+      "id": "T-EVAL-022",
+      "status": "failed",
+      "expected_team": "Accounts",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003672-b8c6ab67-2c45-46ad-91ac-e7b771ea28f2.jsonl"
+    },
+    {
+      "id": "T-EVAL-023",
+      "status": "failed",
+      "expected_team": "Product",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003722-a477d2ab-c36a-4401-83cd-2f73cf692366.jsonl"
+    },
+    {
+      "id": "T-EVAL-024",
+      "status": "failed",
+      "expected_team": null,
+      "actual_team": null,
+      "expected_clarification": true,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003752-ff57aeb4-b2be-40dd-a40b-052a9503c430.jsonl"
+    },
+    {
+      "id": "T-EVAL-025",
+      "status": "failed",
+      "expected_team": "Billing",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003790-ce3a63b0-a23e-400f-a1f4-a0966d58b12d.jsonl"
+    },
+    {
+      "id": "T-EVAL-026",
+      "status": "failed",
+      "expected_team": "Technical",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003829-3ac4d8e0-b8d4-49ea-a578-14da29df47b5.jsonl"
+    },
+    {
+      "id": "T-EVAL-027",
+      "status": "failed",
+      "expected_team": "Security",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003869-cdfd4f43-9035-4870-8402-9c58076bba82.jsonl"
+    },
+    {
+      "id": "T-EVAL-028",
+      "status": "failed",
+      "expected_team": "Accounts",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003901-71c49e7c-9934-4185-a474-df6cbf86d65a.jsonl"
+    },
+    {
+      "id": "T-EVAL-029",
+      "status": "failed",
+      "expected_team": "Product",
+      "actual_team": null,
+      "expected_clarification": false,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003947-0d61a96d-7b06-4a95-84e5-370d1acc5048.jsonl"
+    },
+    {
+      "id": "T-EVAL-030",
+      "status": "failed",
+      "expected_team": null,
+      "actual_team": null,
+      "expected_clarification": true,
+      "actual_clarification": false,
+      "steps": 1,
+      "trace": "runs\\1796200003998-109e6066-cc3d-4e3f-8cf9-c9c0b9a5ccd6.jsonl"
+    }
+  ]
+}

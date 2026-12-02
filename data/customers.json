@@ -1,0 +1,23 @@
+[
+  {
+    "customer_id": "C-1042",
+    "plan": "Pro",
+    "sla_tier": "gold",
+    "account_status": "active",
+    "open_tickets": 1
+  },
+  {
+    "customer_id": "C-1001",
+    "plan": "Free",
+    "sla_tier": "standard",
+    "account_status": "active",
+    "open_tickets": 0
+  },
+  {
+    "customer_id": "C-1002",
+    "plan": "Enterprise",
+    "sla_tier": "platinum",
+    "account_status": "active",
+    "open_tickets": 3
+  }
+]
