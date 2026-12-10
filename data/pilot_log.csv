@@ -1,0 +1,1 @@
+case_id,operator_id,mode,elapsed_seconds,active_seconds,machine_ms,correct,edits,input_tokens,output_tokens,api_cost_usd,notes

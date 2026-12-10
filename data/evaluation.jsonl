@@ -1,0 +1,21 @@
+{"text":"Курьер может доставить в Актобе?","expected":"delivery","language":"ru"}
+{"text":"Могу ли вернуть купленный телефон?","expected":"returns","language":"ru"}
+{"text":"С карты списали деньги дважды","expected":"payment","language":"ru"}
+{"text":"Где мой заказ, как отследить?","expected":"order","language":"ru"}
+{"text":"Ноутбук сломался, действует ли гарантия?","expected":"warranty","language":"ru"}
+{"text":"Есть ли эта модель в наличии?","expected":"availability","language":"ru"}
+{"text":"Алматыға жеткізу қанша тұрады?","expected":"delivery","language":"kk"}
+{"text":"Тауарды қайтарғым келеді","expected":"returns","language":"kk"}
+{"text":"Ақша екі рет алынды, төлем қатесі","expected":"payment","language":"kk"}
+{"text":"Тапсырысым қайда?","expected":"order","language":"kk"}
+{"text":"Телефон бұзылды, кепілдік бар ма?","expected":"warranty","language":"kk"}
+{"text":"Бұл тауар қолда бар ма?","expected":"availability","language":"kk"}
+{"text":"How much is shipping to Almaty?","expected":"delivery","language":"en"}
+{"text":"Can I return this item?","expected":"returns","language":"en"}
+{"text":"My card was charged twice","expected":"payment","language":"en"}
+{"text":"Where is my parcel?","expected":"order","language":"en"}
+{"text":"Is this broken phone covered by warranty?","expected":"warranty","language":"en"}
+{"text":"Is the laptop available in stock?","expected":"availability","language":"en"}
+{"text":"Кто выиграл чемпионат по шахматам?","expected":"other","language":"ru"}
+{"text":"Бүгін ауа райы қандай?","expected":"other","language":"kk"}
+{"text":"What is the capital of France?","expected":"other","language":"en"}

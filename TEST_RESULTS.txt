@@ -1,0 +1,2 @@
+Windows encoding hotfix: explicit UTF-8 for knowledge.json, index.html and evaluation.jsonl. Groq defaults and rule fallback diagnostics updated.
+Local pytest: 11 passed. Real Groq API and Windows runtime not tested in this environment.

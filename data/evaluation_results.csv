@@ -1,0 +1,35 @@
+﻿text,expected,language,predicted,correct,detected_language,source_count,machine_ms,mode,input_tokens,output_tokens,cost_usd,draft
+Курьер может доставить в Актобе?,delivery,ru,delivery,True,ru,1,812.57,llm,380,173,0.0,"Да, доставка в Актобе возможна — наш сервис осуществляет доставку по всей территории Казахстана. Стоимость и срок доставки рассчитываются при оформлении заказа, когда вы указываете точный адрес в Актобе."
+Могу ли вернуть купленный телефон?,returns,ru,returns,True,ru,1,742.52,llm,287,163,0.0,"Здравствуйте! Чтобы оформить возврат телефона, нам понадобится номер вашего заказа, подтверждение состояния товара (например, наличие упаковки и отсутствие повреждений) и причина возврата. Пожалуйста, предоставьте эту информацию, и наш сотрудник рассмотрит вашу заявку."
+С карты списали деньги дважды,payment,ru,payment,True,ru,1,794.56,llm,291,222,0.0,"Здравствуйте! Нам жаль, что с вашей карты было списано деньги дважды. Пожалуйста, укажите номер заказа (или номер транзакции, указанный в подтверждении оплаты), чтобы мы могли проверить ситуацию. Мы проверим дублирование платежа и свяжемся с вами с результатами. Спасибо за понимание."
+"Где мой заказ, как отследить?",order,ru,order,True,ru,1,734.17,llm,279,164,0.0,"Здравствуйте! Чтобы помочь вам с отслеживанием вашего заказа, пожалуйста, укажите номер вашего заказа. Оператор сможет проверить статус по этому номеру, так как у агента нет доступа к CRM."
+"Ноутбук сломался, действует ли гарантия?",warranty,ru,warranty,True,ru,1,664.69,llm,283,208,0.0,"Здравствуйте! Чтобы проверить действительность гарантии, уточните, пожалуйста, модель ноутбука, номер заказа и опишите характер поломки."
+Есть ли эта модель в наличии?,availability,ru,availability,True,ru,1,689.18,llm,346,198,0.0,"К сожалению, у меня нет доступа к актуальной информации о наличии товаров. Пожалуйста, уточните, о какой именно модели идёт речь, чтобы я мог передать ваш запрос соответствующему специалисту."
+Алматыға жеткізу қанша тұрады?,delivery,kk,delivery,True,kk,1,1054.31,llm,291,261,0.0,"Алматыға жеткізу құны және жеткізу уақыты тапсырыс рәсімделген кезде сіздің нақты мекенжайыңыз негізінде есептеледі. Тапсырыс берерде мекенжайды енгізсеңіз, төлем бетіндегі бөлімде нақты жеткізу сомасын көре аласыз."
+Тауарды қайтарғым келеді,returns,kk,returns,True,kk,1,691.17,llm,356,228,0.0,"Қайтару өтінішін қарастыру үшін бізге қосымша мәліметтер қажет: 1) Тапсырыс нөмірі; 2) Қайтарылатын тауардың атауы немесе моделі; 3) Тауардың ағымдағы күйі (жаңадан пайдаланылған, зақымдалған т.б.); 4) Қайтарудың себебі. Осы ақпаратты жіберсеңіз, біздің қызметкер сіздің өтінішіңізді қарастырады."
+"Ақша екі рет алынды, төлем қатесі",payment,kk,payment,True,kk,1,975.8,llm,295,341,0.0,"Құрметті клиент, төлеміңіздің екі рет алынғанын түсінеміз. Бұл мәселені тексеру үшін, өтінеміз, тапсырыс нөмірін, төлем жасаған уақыты мен сомасын көрсетіңіз. Қажет болған жағдайда төлем әдісін және банк мәліметтерін тексереміз. Қосымша ақпарат алған соң, мәселені әрі қарай шешеміз."
+Тапсырысым қайда?,order,kk,order,True,kk,1,663.19,llm,277,226,0.0,"Тапсырыс күйін тексеру үшін, өтінеміз, тапсырыс нөміріңізді беріңіз. Оператор нөмір бойынша статусын тексереді, алайда агентте CRM жүйесіне тікелей қол жеткізу жоқ."
+"Телефон бұзылды, кепілдік бар ма?",warranty,kk,warranty,True,kk,1,827.77,llm,351,267,0.0,"Сәлеметсіз бе! Кепілдік сұрауыңызды өңдеу үшін бізге бірнеше мәлімет қажет: телефон модельі, тапсырыс нөмірі және ақаудың нақты сипаттамасы. Осы ақпараттарды берсеңіз, біз сізге көмек көрсетуге дайын боламыз."
+Бұл тауар қолда бар ма?,availability,kk,availability,True,kk,1,653.61,llm,355,200,0.0,"Сәлеметсіз бе! Қазіргі уақытта тауардың бар-жоғын нақтылау үшін оның модель атауын немесе артикулын көрсетсеңіз болады. Қажет ақпаратты жіберсеңіз, біз сізге тезірек жауап береміз."
+How much is shipping to Almaty?,delivery,en,delivery,True,en,1,786.86,llm,290,153,0.0,Shipping rates for Kazakhstan are calculated during checkout based on the delivery address you provide. Please enter Almaty as your city at the checkout page to see the exact shipping cost.
+Can I return this item?,returns,en,returns,True,en,1,610.73,llm,285,185,0.0,"Sure, I can help you with a return. To start the process, could you please provide the following details?
+1. Order number
+2. The specific item you’d like to return
+3. Its current condition
+4. The reason for the return
+Once we have this information, our team will review your request and get back to you.
+Thank you!"
+My card was charged twice,payment,en,payment,True,en,1,915.89,llm,289,215,0.0,"Hello,
+
+Thank you for reaching out. I'm sorry to hear that you have been charged twice. To investigate this issue, could you please provide your order number or the email address used for the purchase? Rest assured, we will look into the duplicate charge and get back to you with a resolution.
+
+We appreciate your patience.
+
+Best regards,
+Customer Support Team"
+Where is my parcel?,order,en,order,True,en,1,793.9,llm,274,260,0.0,"Thank you for reaching out. To locate your parcel, could you please provide your order number? Our operators can check the order status for you, as we don’t have direct access to the CRM system."
+Is this broken phone covered by warranty?,warranty,en,warranty,True,en,1,634.06,llm,279,170,0.0,"To verify whether your broken phone is covered by warranty, could you please provide the phone model, your order number, and a brief description of the issue?"
+Is the laptop available in stock?,availability,en,availability,True,en,1,831.28,llm,257,211,0.0,"Thank you for your inquiry. Our inventory system is currently not connected, so could you please specify the laptop model you are interested in? Once we have the model, we can check its availability for you."
+Кто выиграл чемпионат по шахматам?,other,ru,other,True,ru,0,0.17,rules,0,0,,"Уточните, пожалуйста, детали обращения. Оператор проверит информацию и ответит вам."
+Бүгін ауа райы қандай?,other,kk,other,True,kk,0,0.12,rules,0,0,,"Өтінішіңізді нақтылаңыз. Оператор ақпаратты тексеріп, жауап береді."
+What is the capital of France?,other,en,other,True,en,0,0.12,rules,0,0,,Please clarify your request. An operator will review and respond.
