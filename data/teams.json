@@ -1,0 +1,38 @@
+[
+  {
+    "team": "Billing",
+    "open_tickets": 12,
+    "available_agents": 2,
+    "avg_wait_minutes": 35
+  },
+  {
+    "team": "Technical",
+    "open_tickets": 18,
+    "available_agents": 4,
+    "avg_wait_minutes": 22
+  },
+  {
+    "team": "Accounts",
+    "open_tickets": 8,
+    "available_agents": 2,
+    "avg_wait_minutes": 15
+  },
+  {
+    "team": "Security",
+    "open_tickets": 3,
+    "available_agents": 2,
+    "avg_wait_minutes": 5
+  },
+  {
+    "team": "Product",
+    "open_tickets": 24,
+    "available_agents": 1,
+    "avg_wait_minutes": 120
+  },
+  {
+    "team": "General",
+    "open_tickets": 5,
+    "available_agents": 3,
+    "avg_wait_minutes": 10
+  }
+]

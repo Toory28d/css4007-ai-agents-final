@@ -1,0 +1,2 @@
+export const defaults={maxSteps:8,maxToolCalls:12,maxRetries:2,maxTokens:16000};
+export function checkLimits(state,config=defaults){if(state.counters.steps>=config.maxSteps)return {stop:true,reason:'max_steps'};if(state.counters.toolCalls>=config.maxToolCalls)return {stop:true,reason:'max_tool_calls'};if(state.counters.tokens>=config.maxTokens)return {stop:true,reason:'max_tokens'};return {stop:false};}

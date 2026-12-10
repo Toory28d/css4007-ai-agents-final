@@ -1,0 +1,3 @@
+import fs from 'node:fs';import path from 'node:path';
+export function redact(value){if(typeof value==='string')return value.replace(/(sk-[A-Za-z0-9_-]{8,}|Bearer\s+\S+|api[_-]?key\s*[:=]\s*\S+)/gi,'[REDACTED]');if(Array.isArray(value))return value.map(redact);if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,/password|secret|token|api.?key|authorization/i.test(k)?'[REDACTED]':redact(v)]));return value;}
+export function makeTrace(file){fs.mkdirSync(path.dirname(file),{recursive:true});return {path:file,log(event){fs.appendFileSync(file,JSON.stringify(redact({at:new Date().toISOString(),...event}))+'\n');}};}

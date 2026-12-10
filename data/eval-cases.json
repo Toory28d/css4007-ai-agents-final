@@ -1,0 +1,242 @@
+[
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-001",
+      "text": "charged twice for my invoice (case 1)"
+    },
+    "expected_team": "Billing",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-002",
+      "text": "application crashes on startup (case 2)"
+    },
+    "expected_team": "Technical",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-003",
+      "text": "someone hacked my account (case 3)"
+    },
+    "expected_team": "Security",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-004",
+      "text": "password reset email missing (case 4)"
+    },
+    "expected_team": "Accounts",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-005",
+      "text": "please add a calendar integration (case 5)"
+    },
+    "expected_team": "Product",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-006",
+      "text": "something is wrong (case 6)"
+    },
+    "expected_team": null,
+    "clarification": true
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-007",
+      "text": "charged twice for my invoice (case 7)"
+    },
+    "expected_team": "Billing",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-008",
+      "text": "application crashes on startup (case 8)"
+    },
+    "expected_team": "Technical",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-009",
+      "text": "someone hacked my account (case 9)"
+    },
+    "expected_team": "Security",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-010",
+      "text": "password reset email missing (case 10)"
+    },
+    "expected_team": "Accounts",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-011",
+      "text": "please add a calendar integration (case 11)"
+    },
+    "expected_team": "Product",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-012",
+      "text": "something is wrong (case 12)"
+    },
+    "expected_team": null,
+    "clarification": true
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-013",
+      "text": "charged twice for my invoice (case 13)"
+    },
+    "expected_team": "Billing",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-014",
+      "text": "application crashes on startup (case 14)"
+    },
+    "expected_team": "Technical",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-015",
+      "text": "someone hacked my account (case 15)"
+    },
+    "expected_team": "Security",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-016",
+      "text": "password reset email missing (case 16)"
+    },
+    "expected_team": "Accounts",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-017",
+      "text": "please add a calendar integration (case 17)"
+    },
+    "expected_team": "Product",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-018",
+      "text": "something is wrong (case 18)"
+    },
+    "expected_team": null,
+    "clarification": true
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-019",
+      "text": "charged twice for my invoice (case 19)"
+    },
+    "expected_team": "Billing",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-020",
+      "text": "application crashes on startup (case 20)"
+    },
+    "expected_team": "Technical",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-021",
+      "text": "someone hacked my account (case 21)"
+    },
+    "expected_team": "Security",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-022",
+      "text": "password reset email missing (case 22)"
+    },
+    "expected_team": "Accounts",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-023",
+      "text": "please add a calendar integration (case 23)"
+    },
+    "expected_team": "Product",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-024",
+      "text": "something is wrong (case 24)"
+    },
+    "expected_team": null,
+    "clarification": true
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-025",
+      "text": "charged twice for my invoice (case 25)"
+    },
+    "expected_team": "Billing",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-026",
+      "text": "application crashes on startup (case 26)"
+    },
+    "expected_team": "Technical",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-027",
+      "text": "someone hacked my account (case 27)"
+    },
+    "expected_team": "Security",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-028",
+      "text": "password reset email missing (case 28)"
+    },
+    "expected_team": "Accounts",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-029",
+      "text": "please add a calendar integration (case 29)"
+    },
+    "expected_team": "Product",
+    "clarification": false
+  },
+  {
+    "ticket": {
+      "ticket_id": "T-EVAL-030",
+      "text": "something is wrong (case 30)"
+    },
+    "expected_team": null,
+    "clarification": true
+  }
+]
