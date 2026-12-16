@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SupportFlow · Вход</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f6;color:#143b3a;font:16px/1.5 system-ui,sans-serif}
+main{display:grid;grid-template-columns:46% 1fr;min-height:100dvh}
+aside{padding:6vh 6vw;display:flex;flex-direction:column;background:radial-gradient(ellipse at bottom left,#167765,transparent 68%),#103a39;color:white}
+.logo{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;letter-spacing:-.8px}
+svg{width:36px;height:36px}article{margin:auto 0;padding:52px 0}
+h1{font-size:clamp(36px,4vw,64px);line-height:1.08;letter-spacing:-.045em;margin:0 0 26px}
+h1 span{color:#92ebc3}aside p{max-width:420px;color:#c6e3dc;font-size:18px}
+.sample{max-width:390px;margin:44px 0 0;border-radius:20px;background:#ffffff0d;border:1px solid #ffffff24;padding:22px;transform:rotate(-2deg)}
+.bubble{padding:12px 15px;border-radius:16px 16px 16px 3px;background:white;color:#1b3b37;width:fit-content;max-width:90%;font-size:14px;margin:0}
+.out{margin:12px 0 0 auto;background:#abf1d3;border-radius:16px 16px 3px 16px}
+section{margin:auto;width:min(390px,84%);padding:40px 0}h2{font-size:34px;letter-spacing:-1.4px;margin:0 0 5px}
+section p,small{color:#627773}section p{margin:0 0 25px}label{font-size:14px;font-weight:600}
+input,button{border:1px solid #cddbd6;border-radius:10px;font:inherit;background:white;padding:13px 14px;width:100%}
+input{margin:6px 0 17px;font-size:16px}input:focus{outline:3px solid #acf0d8}button{background:#116758;border:none;color:white;cursor:pointer;font-weight:600}
+button:hover{filter:brightness(1.12)}button:disabled{opacity:.5}#toggle{color:#116758;background:transparent;font-size:15px}
+#status{color:#9f3723;font-size:14px;margin:8px 0}#google{display:grid;justify-content:center;margin:12px 0}
+@media(max-width:790px){main{display:block}aside{padding:20px 8%}article{display:none}section{padding:8vh 0}}
+</style></head><body><main>
+<aside><div class="logo"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 14A10 10 0 0 1 14 4h21v16a10 10 0 0 1-10 10H15L5 37V14Z" fill="#92ebc3"/><path d="M13 14h14m-14 7h8" stroke="#103a39" stroke-width="3" stroke-linecap="round"/></svg>SupportFlow</div>
+<article><h1>Все обращения<br><span>в одном окне</span></h1><p>Отвечайте клиентам с сайта и из Telegram. Доверьте частые вопросы автоматике, а сложные оставьте команде.</p>
+<div class="sample"><div class="bubble">Здравствуйте! Как оформить заказ?</div><div class="bubble out">Выберите букет и напишите, к какой дате он нужен 🌿</div></div></article></aside>
+<section><h2 id="title">Вход</h2><p id="subtitle">Войдите в кабинет вашей компании</p>
+<form id="auth">
+<label id="company" hidden>Компания<input id="shopName" maxlength="80" autocomplete="organization" placeholder="Название компании"></label>
+<label id="mail">Электронная почта<input id="email" type="email" autocomplete="email" placeholder="name@company.kz" required></label>
+<label>Пароль<input id="password" type="password" autocomplete="current-password" required maxlength="256" placeholder="Введите пароль"></label>
+<button id="submit">Войти</button></form><div role="alert" id="status"></div>
+<div id="google"></div><button id="toggle">Создать кабинет компании</button>
+</section></main>
+<script>
+const $=id=>document.getElementById(id),owner=location.pathname==='/owner';
+let register=false, pendingGoogle=null;
+function layout(){
+  $('email').readOnly=!!pendingGoogle;
+  $('google').style.display=pendingGoogle?'none':'grid';
+  $('title').textContent=owner?'Владелец сервиса':register?'Новый кабинет':'Вход';
+  $('subtitle').textContent=owner?'Управление компаниями и подписками':register?'14 дней доступа к чату и автоответам':'Войдите в кабинет вашей компании';
+  $('company').hidden=!register;$('shopName').required=register;
+  $('mail').hidden=owner;$('email').required=!owner;
+  $('password').minLength=register?8:1;
+  $('password').autocomplete=register?'new-password':'current-password';
+  $('password').placeholder=register?'Минимум 8 символов':'Введите пароль';
+  $('submit').textContent=register?'Создать кабинет':'Войти';
+  $('toggle').hidden=owner;$('toggle').textContent=register?'Уже есть кабинет? Войти':'Создать кабинет компании';
+  $('status').textContent='';
+  if(pendingGoogle){
+    $('title').textContent='Привязать Google';
+    $('subtitle').textContent='Для этой почты уже есть кабинет. Один раз введите пароль SupportFlow. В следующий раз достаточно будет выбрать аккаунт Google.';
+    $('password').placeholder='Пароль от SupportFlow';
+    $('submit').textContent='Привязать Google и войти';
+    $('toggle').textContent='Отмена';
+  }
+}
+layout();
+$('toggle').onclick=()=>{
+  register=pendingGoogle?false:!register;
+  pendingGoogle=null;
+  $('password').value='';
+  layout();
+};
+async function sign(action,data){
+  if($('submit').disabled)return;
+  $('toggle').disabled=$('submit').disabled=true;
+  try{
+    const r=await fetch('/auth/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,name:$('shopName').value.trim()})});
+    const result=await r.json().catch(()=>({}));
+    if(action==='google'&&r.status===409&&result.link_required){
+      pendingGoogle=data.credential;
+      register=false;
+      $('email').value=result.email;
+      $('password').value='';
+      layout();
+      $('password').focus();
+      return;
+    }
+    if(!r.ok)throw Error(typeof result.detail==='string'?result.detail:r.status===429?'Подождите минуту':'Проверьте введённые данные');
+    location.replace(result.url);
+  }catch(e){$('status').textContent=e.message}finally{$('toggle').disabled=$('submit').disabled=false}
+}
+$('auth').onsubmit=e=>{
+  e.preventDefault();
+  const password=$('password').value;
+  if(pendingGoogle)return sign('google',{credential:pendingGoogle,password});
+  sign(owner?'owner':register?'register':'login',{email:$('email').value,password});
+};
+if(!owner)fetch('/auth/config').then(r=>r.json()).then(({google:id})=>{
+  if(!id)return;
+  const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';
+  s.onload=()=>{window.google.accounts.id.initialize({client_id:id,callback:r=>sign('google',{credential:r.credential})});window.google.accounts.id.renderButton($('google'),{size:'large',theme:'outline'})};
+  document.head.append(s);
+});
+</script></body></html>

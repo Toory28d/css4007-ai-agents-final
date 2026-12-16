@@ -1,0 +1,40 @@
+name: supportflow-saas
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?Run scripts/init_saas.py}
+      POSTGRES_DB: supportflow
+    volumes:
+      - companies:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d supportflow"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  web:
+    build:
+      context: .
+      target: saas
+    user: "10001:10001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports: ["127.0.0.1:8140:8000"]
+    read_only: true
+    tmpfs: [/tmp]
+    restart: unless-stopped
+    environment:
+      SUPPORTFLOW_SAAS: "1"
+      MODE: live
+      DATABASE_URL: postgresql://postgres:${PG_PASSWORD}@postgres/supportflow
+      OWNER_PASSWORD: ${OWNER_PASSWORD:?Run scripts/init_saas.py}
+      BOT_ENCRYPTION_KEY: ${BOT_ENCRYPTION_KEY:?Run scripts/init_saas.py}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:8140}
+      OPENAI_API_KEY: ${SAAS_OPENAI_KEY:-}
+      ALLOW_EXTERNAL_LLM: ${SAAS_AI_ENABLED:-false}
+      OPENAI_MODEL: ${SAAS_MODEL:-gpt-6-luna}
+volumes:
+  companies:

@@ -1,8 +1,10 @@
-"""External evaluation for SupportFlow MVP UTF8 Fix. No changes to agent.py.
+"""External evaluation for SupportFlow MVP 0.2. Resume and detailed diagnostics.
 Run from project root; default is local rules only. --llm sends synthetic
 inputs (never real_it) to configured provider, after agent's own redaction.
 """
 import argparse
+import hashlib
+import atexit
 import csv
 import json
 import os
@@ -91,6 +93,11 @@ def summarize(rows):
         with_sources=sum(r['source_count']>0 for r in rows),
         without_sources=sum(r['source_count']==0 for r in ok),
         llm_eligible=len(source_candidates), llm_success=len(llm),
+        llm_supported=sum(r['outcome']=='llm_success' for r in rows),
+        llm_unsupported=sum(r['outcome']=='llm_unsupported' for r in rows),
+        api_attempts=sum(r.get('api_attempts',0) for r in rows),
+        http_status_counts=dict(Counter(str(r['http_status']) for r in rows if r.get('http_status') is not None)),
+        retrieval_modes=dict(Counter(r.get('retrieval_mode') or 'unknown' for r in rows)),
         llm_failure_or_invalid=sum(r['outcome']=='llm_failed_or_invalid' for r in rows),
         runner_errors=sum(r['outcome']=='runner_error' for r in rows),
         latency_ms_all_completed=times(ok), latency_ms_llm=times(llm),
@@ -111,8 +118,12 @@ def main():
     p.add_argument('--limit', type=int, help='Max per dataset; default 20 with --llm, all without')
     p.add_argument('--dataset', choices=(*DATASETS, 'all'), default='all')
     p.add_argument('--seed', type=int, default=42)
-    p.add_argument('--pause', type=float, default=3.0, help='Seconds after eligible API attempt; not a rate-limit guarantee')
+    p.add_argument('--pause', type=float, default=8.0, help='Seconds after eligible API attempt; not a rate-limit guarantee')
+    p.add_argument('--continue-on-rate-limit', action='store_true', help='Record exhausted 429 as failure instead of stopping for resume')
+    p.add_argument('--resume', action='store_true', help='Resume exactly the same run; validates manifest')
+    p.add_argument('--run-id', default='v02', help='Distinct output identifier')
     args = p.parse_args()
+    if not __import__('re').fullmatch(r'[A-Za-z0-9_-]{1,40}', args.run_id): p.error('invalid run id')
     if args.limit is not None and args.limit < 1 or args.pause < 0:
         p.error('limit must be positive and pause nonnegative')
     load_dotenv(ROOT/'.env')
@@ -134,27 +145,58 @@ def main():
             normal=random.Random(args.seed).sample(normal,limit)
         items.extend(normal)
     suffix='llm' if args.llm else 'rules'
-    out=ROOT/'data'/f'external_results_{suffix}.csv'
-    summary_path=ROOT/'data'/f'external_summary_{suffix}.json'
+    out=ROOT/'data'/f'external_results_{suffix}_{args.run_id}.csv'
+    summary_path=ROOT/'data'/f'external_summary_{suffix}_{args.run_id}.json'
+    checkpoint=out.with_suffix('.checkpoint.jsonl')
+    manifest=out.with_suffix('.manifest.json')
+    fingerprint=hashlib.sha256(json.dumps({'items':items,'docs':docs,'llm':args.llm,'model':os.getenv('LLM_MODEL') if args.llm else None,'settings':{k:os.getenv(k) for k in ('RAG_MODE','RAG_SCOPE','RAG_EMBEDDING_MODEL','RAG_MIN_SIMILARITY','LLM_BASE_URL','LLM_INPUT_USD_PER_M','LLM_OUTPUT_USD_PER_M','LLM_RETRIES','LLM_MAX_RETRY_WAIT')},'code':[(ROOT/k).read_text(encoding='utf-8') for k in ('agent.py','retrieval.py','evaluate_external.py')]},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     rows=[]
+    if args.resume:
+        if not manifest.exists() or json.loads(manifest.read_text(encoding='utf-8'))['fingerprint']!=fingerprint: p.error('Run does not match manifest. Use new --run-id or original settings/data/code.')
+        if checkpoint.exists():
+            # A killed process can leave one partial last record; only discard a malformed final line.
+            lines=checkpoint.read_text(encoding='utf-8').splitlines()
+            for idx,line in enumerate(lines):
+                try: row=json.loads(line)
+                except json.JSONDecodeError:
+                    if idx!=len(lines)-1: raise
+                    break
+                if row['sequence']!=idx+1: raise ValueError('Checkpoint order mismatch')
+                rows.append(row)
+            checkpoint.write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in rows),encoding='utf-8')
+    else:
+        if manifest.exists() or checkpoint.exists() or out.exists(): p.error('Run exists; use --resume or a new --run-id')
+        manifest.write_text(json.dumps({'fingerprint':fingerprint,'planned':len(items)},indent=2),encoding='utf-8')
+    def persist_summary():
+        if not rows: return
+        with out.open('w',encoding='utf-8-sig',newline='') as f:
+            w=csv.DictWriter(f,fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+        summary={'version':'0.2','mode':suffix,'model':os.getenv('LLM_MODEL') if args.llm else None,'seed':args.seed,'planned':len(items),'completed':len(rows),'complete':len(rows)==len(items),'limit_per_dataset':limit,'inventory':inventory,'notes':['Coarse mapped categories only; different domains and no human quality ground truth. Real IT stays local. Machine latency is not operator productivity. Cost uses configured rates.','Successful structured responses include unsupported escalations; inspect supported vs unsupported separately.'], 'datasets':{ds:summarize([r for r in rows if r['dataset']==ds]) for ds in names}}
+        summary_path.write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
+    atexit.register(persist_summary)
+    persist_summary()
     print(f'{len(items)} records; mode={suffix}. Real IT always local. Synthetic KB only.',flush=True)
     for i,x in enumerate(items,1):
+        if i<=len(rows): continue
         real=x['dataset']=='real_it'
         text=x['input'][:2000] if real else x['input']
         allowed=args.llm and not real
         try:
             r=draft(text,docs,use_llm=allowed)
             mode=r['mode']; sources=len(r['sources']); err=r.get('error') or ''
-            eligible=allowed and (mode=='llm' or sources>0)
-            if mode=='llm': outcome='llm_success'
+            eligible=allowed and r.get('api_attempts',0)>0
+            if mode=='llm': outcome='llm_unsupported' if r.get('llm_outcome')=='unsupported' else 'llm_success'
             elif not allowed: outcome='real_it_local_only' if real else 'rules_baseline'
-            elif not sources: outcome='no_source_no_llm'
+            elif not eligible: outcome='no_source_no_llm'
             else: outcome='llm_failed_or_invalid'
         except Exception as e:
             r={}; mode='error'; sources=0; err=type(e).__name__; eligible=False; outcome='runner_error'
+        if allowed and r.get('http_status')==429 and mode!='llm' and not args.continue_on_rate_limit:
+            print(f'Stopped at record {i}: HTTP 429. Resume with identical arguments plus --resume after limit resets.',flush=True)
+            break
         expected=x['expected_category']; actual=r.get('category','')
         detected=lang(text)
-        row=dict(dataset=x['dataset'],record_id=x['record_id'],original_label=x['original_label'],
+        row=dict(sequence=i,dataset=x['dataset'],record_id=x['record_id'],original_label=x['original_label'],
                  expected_category=expected,predicted=actual or 'ERROR',
                  category_correct=(expected==actual) if expected is not None else None,
                  expected_language=x['expected_language'],detected_language=detected,
@@ -163,31 +205,20 @@ def main():
                  machine_ms=r.get('latency_ms'),input_tokens=r.get('input_tokens',0),
                  output_tokens=r.get('output_tokens',0),cost_usd=r.get('cost_usd'),
                  input_chars=len(x['input']),truncated=len(text)<len(x['input']),
-                 needs_review=r.get('needs_review'),error=err,
+                 needs_review=r.get('needs_review'),error=err,http_status=r.get('http_status'),api_attempts=r.get('api_attempts',0),provider_error_code=r.get('provider_error_code'),retrieval_mode=r.get('retrieval_mode'),retrieval_reason=r.get('retrieval_reason'),retrieval_warning=r.get('retrieval_warning'),llm_outcome=r.get('llm_outcome'),
                  # No raw historical ticket text in shareable results.
                  input_text='' if real else text,draft='' if real else r.get('draft',''))
         rows.append(row)
-        # Persist incrementally so interruption doesn't destroy completed results.
-        with out.open('a' if i>1 else 'w',encoding='utf-8-sig',newline='') as f:
-            w=csv.DictWriter(f,fieldnames=list(row));
-            if i==1: w.writeheader()
-            w.writerow(row)
+        with checkpoint.open('a',encoding='utf-8') as f:
+            f.write(json.dumps(row,ensure_ascii=False)+'\n'); f.flush(); os.fsync(f.fileno())
+        if i%10==0 or i==len(items): persist_summary()
         if i%10==0 or i==len(items): print(f'{i}/{len(items)} | {x["dataset"]} | {outcome}',flush=True)
         if eligible and i<len(items): time.sleep(args.pause)
-    summary=dict(mode=suffix,model=os.getenv('LLM_MODEL') if args.llm else None,seed=args.seed,
-                 limit_per_dataset=limit,inventory=inventory,
-                 notes=['Coarse topic mapping only; accuracy is not original dataset accuracy.',
-                        'No pooled accuracy across heterogeneous datasets; no priority or reply quality ground truth.',
-                        'Real IT is local-only and uses at most the first 2000 characters of historical threads.',
-                        'Bitext slice contains one intent; Russian records have company-specific policies not used here.',
-                        'No source is a coverage observation, not proof of a safe refusal.',
-                        'Language is heuristic detection, not response quality; cost uses configured rates, not invoice.',
-                        'Latency excludes operator time; not proof of productivity.'],
-                 datasets={ds:summarize([r for r in rows if r['dataset']==ds]) for ds in names})
-    summary_path.write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
-    for ds,s in summary['datasets'].items():
-        score=f'{s["correct"]}/{s["mapped"]}' if s['mapped'] else 'N/A'
-        print(f'{ds}: n={s["records"]}; coarse topic={score}; modes={s["mode_counts"]}; sources={s["with_sources"]}; median={s["latency_ms_all_completed"]["median"]} ms')
+    persist_summary()
+    print(f"Completed {len(rows)}/{len(items)}",flush=True)
+    atexit.unregister(persist_summary)
+    for ds in names:
+        st=summarize([r for r in rows if r['dataset']==ds]); print(ds,st['mode_counts'],st['outcome_counts'])
     print('Saved:',out,summary_path)
 
 

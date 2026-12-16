@@ -1,10 +1,46 @@
-# SupportFlow AI — MVP 0.1
+# SupportFlow AI — MVP 0.6
+
+**Несколько компаний.** [Локальный запуск с PostgreSQL и регистрацией](SAAS.md) работает на http://localhost:8140/. Кабинет владельца доступен на http://localhost:8140/owner. Ниже описано отдельное демо для одной компании.
 **Автор проекта: Essaulov Denis.** Самостоятельный учебный MVP, не production SaaS.
 
-## 1. Что делает проект
-Единая очередь текстовых обращений Telegram/WhatsApp, классификация, поиск по базе знаний, черновик, ручное подтверждение/отклонение и аудит. В демо отправка симулируется, правила принадлежат вымышленному магазину. Реальные API реализованы отдельными адаптерами; проверки выполнены с имитацией провайдеров. Реальные аккаунты не подключались.
+## Быстрая демонстрация
 
-Стек: Python/FastAPI, SQLite, HTML/CSS/JS, httpx. Поиск по ключевым словам и частичному совпадению слов (не pgvector/semantic search), опциональная LLM через OpenAI-compatible Chat Completions. Оркестрация простыми Python-функциями, не LangGraph. Для одного разработчика выбран небольшой стек; PostgreSQL, React и LangGraph остаются вариантами следующей итерации.
+После установки зависимостей запустите `python preview.py`. Временная база содержит пример цветочной мастерской, каталог и ответы на русском и казахском. [Кабинет](http://127.0.0.1:8137/) и [клиентский чат](http://127.0.0.1:8137/chat) работают до остановки процесса. Мессенджеры отключены.
+
+### Telegram в демо компании
+
+**Открытый бот.** Команда `python preview.py --port 8138 --public-telegram` запускает ответы всем, кто пишет боту в личном чате. Привязка и команда согласия не нужны. При включённых автоответах и ИИ обращения могут расходовать баланс OpenAI с первого вопроса. Команда `/local` отключает ИИ для этого чата до перезапуска бота, `/ai` включает снова. Группы игнорируются. Лимиты общие для бота, до 30 сообщений и пяти попыток обращения к OpenAI в минуту. Не запускайте второй процесс с тем же токеном.
+
+В демо цветочной мастерской включён фильтр `florist`. Простые вопросы о розах и тюльпанах получают цены из каталога. Вопросы о погоде и сообщения без признаков запроса о магазине получают локальную подсказку. Локальные ответы не расходуют лимит OpenAI. Для восстановления истории демо добавьте `--resume backups/имя-копии.sqlite3`. Каталог и настройки загрузятся из preview.py.
+
+**Приватный режим для одного чата**
+
+Запустите `python preview.py --port 8138 --telegram` вместо обычной демонстрации. Приложение использует long polling и отправляет **реальные ответы** в личные чаты. Публичный адрес сервера не требуется. Боту нужен свободный токен без зарегистрированного вебхука и без другого процесса polling. Кабинет доступен на http://127.0.0.1:8138/. База временная. Запуск без `--telegram` оставляет мессенджеры выключенными.
+
+В файле `.env` укажите `TELEGRAM_BOT_TOKEN`. Откройте кабинет и нажмите «Подключить мой Telegram», затем «Запустить» в Telegram. Одноразовая ссылка действует 10 минут. Не пересылайте её другим людям. Бот отвечает только привязанному личному чату независимо от TELEGRAM_PUBLIC_ACCESS. После перезапуска потребуется новая привязка. Для автоматических ответов нужны `TELEGRAM_AUTO_REPLY=true` и включённый Telegram в настройках компании. Для Luna также нужны `TELEGRAM_DEMO_ALLOW_LLM=true`, ключ OpenAI и включённый диалог с ИИ.
+
+После привязки в Telegram отправьте `/agree` для включения OpenAI. До согласия работают шаблоны и оператор. `/local`, повторный `/start`, перезапуск и истечение 24 часов сбрасывают согласие. В запрос к модели попадают только реплики текущей сессии. При превышении пяти кандидатов на ИИ за минуту действует локальная обработка. При достижении 30 сообщений в минуту на бота лишние сообщения пропускаются. В режиме демо не используйте персональные данные.
+
+### Диалог через OpenAI
+
+В `.env` укажите `OPENAI_MODEL=gpt-6-luna`, `OPENAI_MODEL=gpt-5-nano` или `OPENAI_MODEL=gpt-5.4-nano` в зависимости от доступа проекта. При отсутствии параметра используется gpt-6-luna. Смена модели влияет на стоимость и выполняется вручную.
+
+Для локального демо вставьте ключ после `OPENAI_API_KEY=` в файле `.env` и обновите страницу чата. В демо непустой ключ включает платные запросы независимо от ALLOW_EXTERNAL_LLM. Новый ключ читается без перезапуска. Для проверки спросите «Помоги выбрать подарок маме», затем «До 15 тысяч». Точные фразы из правил обслуживаются локально. При отсутствии ключа или ошибке API свободные вопросы переходят оператору.
+
+В обычном запуске нужны `OPENAI_API_KEY`, `ALLOW_EXTERNAL_LLM=true`, галочка GPT-6 Luna и выбранный канал в настройках компании. После изменения переменных перезапустите приложение. Ключ Groq оставьте отдельно в `LLM_API_KEY`. Режим черновиков вне выбранных каналов использует прежнюю конфигурацию.
+
+[Настройка пилота и развёртывание](DEPLOY.md)
+
+## 1. Что делает проект
+SupportFlow принимает текстовые обращения через вебхуки Telegram и WhatsApp. Оператор видит категорию, приоритет, источники и черновик ответа. В кабинете можно изменить ответ, подтвердить отправку или отклонить заявку. Действия записываются в журнал.
+
+- Веб-форма в режиме `demo` создаёт тестовые заявки с имитацией отправки. Это форма в кабинете оператора. Для клиентов есть отдельный чат по адресу `/chat`, который встраивается через `/widget.js`. Даже в демо отправленный оператором ответ видит посетитель чата.
+- [Telegram-демо](TELEGRAM_SETUP.md) при включённом `TELEGRAM_DEMO_ENABLED` отправляет **реальные сообщения**. [Правила Sulpak](AUTOPILOT_V05.md) относятся только к этому демо. Для своего бизнеса откройте «Компания и автоответы».
+- В режиме `live` оператор подтверждает ответы за исключением явно включённых правил компании. При запуске используйте один процесс на файл SQLite. После перезапуска заявки в обработке переходят на ручную проверку, а незавершённые отправки получают статус `send_uncertain`. Проверьте результат у провайдера до повторной отправки.
+- Распознанные возвраты, жалобы и задержки доставки получают высокий приоритет. Они идут первыми в очереди на проверку. Правила основаны на совпадениях текста и могут пропустить нетипичную формулировку.
+- Правки оператора сохраняются в памяти вкладки при автообновлении и переключении заявок. Перезагрузка страницы или закрытие вкладки удаляет несохранённые изменения.
+
+Стек проекта включает Python, FastAPI, SQLite, HTML, CSS, JavaScript и httpx. Внешняя LLM подключается отдельно через OpenAI-совместимый API.
 
 ## 2. Запуск Windows PowerShell
 Распакуй ZIP, открой папку `SupportFlow_MVP` в PyCharm или PowerShell. Python 3.11–3.13.
@@ -12,7 +48,7 @@
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 .\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
@@ -22,7 +58,7 @@ Copy-Item .env.example .env
 
 Docker — альтернатива (не проверен сборкой здесь):
 ```powershell
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
  docker compose up --build
 ```
 
@@ -81,4 +117,4 @@ Invoke-RestMethod -Method Post -Uri "https://api.telegram.org/bot$token/setWebho
 
 ### Windows UTF-8 fix / Groq
 
-All bundled text files are read explicitly as UTF-8. If the old demo database contains garbled text, stop the server and rename `data/supportflow_demo.sqlite3` to a backup name before restarting. Do not reset a live database. New demo tickets will use the fresh database. Existing tickets remain in the backup. Preserve your `.env` and set `LLM_BASE_URL=https://api.groq.com/openai/v1`, `LLM_MODEL=openai/gpt-oss-120b`, your own `LLM_API_KEY`, and `ALLOW_EXTERNAL_LLM=true` only for synthetic demo data or after a data-processing review. The demo mode simulates outgoing messages but can call a configured external LLM when a knowledge source is found.
+All bundled text files are read explicitly as UTF-8. If the old demo database contains garbled text, stop the server and rename `data/supportflow_demo.sqlite3` to a backup name before restarting. Do not reset a live database. New demo tickets will use the fresh database. Existing tickets remain in the backup. Preserve your `.env` and set `LLM_BASE_URL=https://api.groq.com/openai/v1`, `LLM_MODEL=openai/gpt-oss-120b`, your own `LLM_API_KEY`, and `ALLOW_EXTERNAL_LLM=true` only for synthetic demo data or after a data-processing review. The web demo form simulates outgoing messages but can call a configured external LLM when a knowledge source is found.

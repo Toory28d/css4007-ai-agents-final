@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поддержка</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:680px;height:100dvh;display:flex;flex-direction:column;background:#f2f6f6;color:#172d35;font:15px/1.45 system-ui}header{padding:18px;background:#124f4b;color:white;font-weight:650}main{overflow:auto;flex:1;padding:12px}p{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:12px 14px;border-radius:15px 15px 15px 3px;max-width:90%;width:fit-content;margin:8px 0}p.mine{margin-left:auto;background:#d1f1e7;border-radius:15px 15px 3px 15px}small{display:block;color:#48636a;font-size:13px;padding:4px 12px}form{padding:12px;display:flex;gap:6px;background:white}textarea,button{font:inherit;border-radius:12px;padding:10px}textarea{border:1px solid #bdd0cf;min-width:0;resize:none;flex:1}button{background:#11675e;color:white;border:0;cursor:pointer}button:disabled{opacity:.5}#error{color:#a03822}
+</style>
+<header>Поддержка</header><main aria-live="polite"></main>
+<small id="error" role="status"></small><small>Не указывайте пароли, коды и данные карт. История доступна в этой вкладке.</small>
+<form><textarea required maxlength="2000" aria-label="Ваш вопрос" placeholder="Ваш вопрос"></textarea><button>Отправить</button></form>
+<script>
+const $ = s=>document.querySelector(s);
+const random = ()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');
+const prefix=location.pathname.replace(/\/chat$/,'');
+let key=random(), greeting='', last=null, pending, revision=0;
+try {
+  key=sessionStorage.getItem('supportflow-key'+prefix) || key;
+  sessionStorage.setItem('supportflow-key'+prefix,key);
+} catch {}
+async function request(path,body){
+  const res=await fetch(prefix+path,{method:body?'POST':'GET', credentials:'omit',
+    headers:{'X-Chat-Key':key,'Content-Type':'application/json'}, body:body?JSON.stringify(body):undefined});
+  if(!res.ok)throw Error(res.status===429?'Слишком много запросов. Подождите минуту.':'Не удалось подключиться. Попробуйте ещё раз.');
+  return res.json();
+}
+function bubble(text,kind=''){
+  const el=document.createElement(kind==='status'?'small':'p');
+  el.className=kind; el.textContent=text; $('main').append(el);
+}
+async function refresh(){
+  const seq=++revision;
+  if(!greeting){
+    const profile=await request('/chat/config');
+    $('header').textContent=profile.name+(profile.demo?' · Демо':'')+(profile.ai?' · '+profile.model:'');
+    if(profile.ai) $('header').append(document.createTextNode(' · Вопросы может обрабатывать OpenAI'));
+    greeting=profile.greeting;
+  }
+  const messages=await request('/chat/messages');
+  if(seq!==revision||last===JSON.stringify(messages))return;
+  $('main').replaceChildren();bubble(greeting);
+  for(const m of messages){
+    bubble(m.message,'mine');
+    if(m.reply)bubble(m.reply);
+    else bubble(m.closed?'Обращение закрыто':'Ожидает ответа оператора','status');
+  }
+  last=JSON.stringify(messages);$('main').scrollTop=$('main').scrollHeight;
+}
+function warn(err){$('#error').textContent=err.message}
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  const box=$('textarea'),text=box.value.trim();
+  if(!text||$('button').disabled)return;
+  if(pending?.text!==text)pending={text,request_id:random()};
+  $('button').disabled=true;box.readOnly=true;
+  try{
+    await request('/chat/messages',pending);
+    pending=null;box.value='';$('#error').textContent='';
+    await refresh();
+  }catch(err){warn(err)}
+  finally{$('button').disabled=false;box.readOnly=false;box.focus()}
+};
+refresh().catch(warn);
+setInterval(()=>{if(!document.hidden)refresh().catch(warn)},5000);
+</script></html>

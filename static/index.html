@@ -1,1 +1,59 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SupportFlow AI</title><link rel="stylesheet" href="/static/style.css"></head><body><header><strong>SupportFlow<span> AI</span></strong><small id="mode">MVP · оператор</small></header><main><aside><h2>Входящие</h2><div id="stats"></div><form id="demo"><h3>Тестовое обращение</h3><select id="channel"><option value="telegram">Telegram (симуляция)</option><option value="whatsapp">WhatsApp (симуляция)</option><option value="demo">Web (симуляция)</option></select><textarea id="message" required placeholder="Например: Как вернуть товар?"></textarea><button>Создать заявку</button></form><label>Фильтр <select id="filter"><option value="">Все</option><option value="review">На проверке</option><option value="simulated">Симуляция отправки</option><option value="provider_accepted">Принято API</option><option value="rejected">Отклонено</option></select></label><div id="list"></div></aside><section><div id="detail"><h2>Выберите обращение</h2><p>ИИ подготовит черновик; отправка только после подтверждения.</p></div><hr><details><summary>База знаний компании</summary><p>В демо используются вымышленные правила. Загрузите согласованные документы для своего бизнеса.</p><form id="kb"><input id="title" required placeholder="Название"><select id="cat"><option>delivery</option><option>returns</option><option>payment</option><option>order</option><option>warranty</option><option>availability</option><option>other</option></select><input id="keywords" placeholder="Ключевые слова RU/KK/EN"><textarea id="body" required placeholder="Правила и инструкции"></textarea><button>Добавить документ</button></form><form id="upload"><input type="file" id="file" accept=".pdf,.txt,.md" required><select id="upcat"><option>other</option><option>delivery</option><option>returns</option><option>payment</option><option>order</option><option>warranty</option><option>availability</option></select><button>Загрузить</button></form><div id="docs"></div></details></section></main><footer id="notice" role="status"></footer><script src="/static/app.js"></script></body></html>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SupportFlow AI</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><strong>SupportFlow<span> / </span><b id="brand">Поддержка</b></strong><small id="mode">Оператор</small></header>
+<nav>
+<button data-page="inbox" class="active">Входящие</button>
+<button data-page="company">Компания и автоответы</button>
+<button data-page="knowledge">База знаний</button>
+<a id="pairTelegram" hidden target="_blank" rel="noreferrer noopener">Подключить мой Telegram ↗</a>
+<a id="openChat" href="/chat" target="_blank" rel="noopener">Открыть чат ↗</a>
+<button id="exit" hidden style="width:auto;margin-left:auto">Выйти</button>
+</nav>
+<div id="plan" hidden style="padding:12px 5%;background:#dbf4ea"></div>
+<div id="dashboard" aria-live="polite"></div>
+<main id="inbox">
+<aside><h2>Очередь</h2>
+<input type="search" id="query" placeholder="Поиск по тексту или номеру" aria-label="Поиск">
+<select id="filter" aria-label="Статус">
+<option value="">Все статусы</option><option value="review">На проверке</option>
+<option value="urgent">Высокий приоритет</option><option value="provider_accepted">Отправлено</option>
+<option value="simulated">Симуляция</option><option value="send_uncertain">Проверить отправку</option><option value="rejected">Отклонено</option>
+</select><div id="stats"></div><div id="list"></div>
+<details id="simulator"><summary>Тестовое обращение</summary><form id="demo"><h3>Тестовое обращение</h3><select id="channel"><option value="telegram">Telegram (симуляция)</option><option value="whatsapp">WhatsApp (симуляция)</option><option value="demo">Web (симуляция)</option></select><label>Клиент DEMO <input id="session" value="customer-1" required maxlength="64" pattern="[a-zA-Z0-9_-]+"></label><button type="button" class="secondary" id="newsession">Новый диалог</button><textarea id="message" required placeholder="Например: Как вернуть товар?"></textarea><button>Создать заявку</button></form></details>
+</aside>
+<section><div id="detail"><h2>Выберите обращение</h2><p class="muted">Здесь появятся диалог, источники и черновик ответа.</p></div></section>
+</main>
+<section id="company" class="page" hidden>
+<h2>Компания и автоответы</h2>
+<details id="connection" hidden><summary>Подключить Telegram</summary>
+<p id="botLabel"></p><p>Создайте отдельного бота в @BotFather. Остановите другие программы, которые читают его сообщения. После подключения выберите Telegram в каналах автоответов и сохраните настройки.</p>
+<form id="connect"><input required type="password" autocomplete="off" id="botKey" placeholder="Токен от BotFather"><button>Подключить бота</button></form>
+<button class="secondary" id="disconnect" hidden>Отключить бота</button></details>
+<form id="settings">
+<label>Название компании<input id="businessName" required maxlength="80"></label>
+<label>Приветствие в чате и ответ на /start в Telegram<textarea id="greeting" required maxlength="400"></textarea></label>
+<h3>Каналы с автоматическими ответами</h3>
+<label><input type="checkbox" id="conversational"> OpenAI для свободного диалога в выбранных каналах</label>
+<label><input type="checkbox" id="flowers"> Цветочный магазин · фильтр тем и локальные цены на розы и тюльпаны</label>
+<p class="muted">При включении ИИ простые вопросы, до четырёх последних пар сообщений, примеры вопросов и товары могут передаваться OpenAI. Бот может сам отправлять уточнения, рекомендации и утверждённые ответы. Нужен ключ на сервере.</p>
+<div class="row">
+<label><input id="webAuto" type="checkbox"> Сайт</label>
+<label><input id="telegramAuto" type="checkbox"> Telegram</label>
+<label><input id="whatsappAuto" type="checkbox"> WhatsApp · live</label>
+</div>
+<p class="muted">Каждый вопрос пишите с новой строки. Регистр и знаки . ! ? в конце не важны. Для другого языка добавьте отдельный ответ. Вопросы о доставке, возвратах и спорных платежах обрабатывает оператор.</p>
+<details><summary>Каталог для подбора по бюджету</summary>
+<p>По одному товару на строку, название и целая цена в тенге через |. В вопросе укажите «Что посоветуете до {budget}». К ответу добавятся до трёх вариантов в пределах суммы. Если подходящих товаров нет, ответит оператор.</p>
+<textarea id="products" aria-label="Товары и цены" placeholder="Букет из 9 роз | 12500"></textarea></details>
+<div id="rules"></div>
+<div class="row"><button id="addRule" type="button" class="secondary">+ Добавить ответ</button><button id="saveProfile" disabled>Сохранить настройки</button></div>
+</form>
+<h3>Чат на вашем сайте</h3>
+<p>Вставьте эту строку перед закрывающим тегом &lt;/body&gt;. Для клиентов нужен публичный адрес SupportFlow с HTTPS.</p>
+<textarea id="snippet" readonly aria-label="Код виджета"></textarea>
+</section>
+<section class="page" id="knowledge" hidden><h2>База знаний</h2>
+<p>Документы помогают подготовить черновик. Для автоматической отправки добавьте утверждённые ответы в настройках компании.</p>
+<form id="kb"><input id="title" required placeholder="Название"><select id="cat"><option>delivery</option><option>returns</option><option>payment</option><option>order</option><option>warranty</option><option>availability</option><option>other</option></select><input id="keywords" placeholder="Ключевые слова RU/KK/EN"><textarea id="body" required placeholder="Правила и инструкции"></textarea><button>Добавить документ</button></form><form id="upload"><input type="file" id="file" accept=".pdf,.txt,.md" required><select id="upcat"><option>other</option><option>delivery</option><option>returns</option><option>payment</option><option>order</option><option>warranty</option><option>availability</option></select><button>Загрузить</button></form><div id="docs"></div>
+</section><footer id="notice" role="status"></footer>
+<script src="/static/app.js"></script><script src="/static/settings.js"></script></body></html>

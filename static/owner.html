@@ -1,0 +1,46 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Компании · SupportFlow</title>
+<link rel="stylesheet" href="/static/style.css"><style>
+header button{width:auto}main{display:block;max-width:1050px}section{margin:16px 0}form{display:flex;flex-wrap:wrap;gap:14px;align-items:end}form>*{flex:1;min-width:140px}label{font-size:14px}input{margin-top:6px}input[type=checkbox]{width:auto}h2{overflow-wrap:anywhere}summary{color:#176b62}#stats{font-size:18px}
+</style></head><body><header><strong>SupportFlow <span>/</span> Владелец</strong><button id="exit">Выйти</button></header>
+<main><h1>Компании</h1><p id="stats"></p><div id="shops"></div>
+<template id="row"><section><h2></h2><p></p><div class="message"></div>
+<form><label>Доступ включительно<input type="date" name="expires" required></label>
+<label>Токенов в месяц<input name="token_limit" type="number" min="0" max="100000000" required></label>
+<label><input type="checkbox" name="blocked"> Приостановить</label><button>Сохранить</button></form>
+<details><summary>Учесть полученную оплату</summary>
+<p>Запись для учёта. Деньги не списываются. Дату окончания доступа измените отдельно.</p>
+<form><label>Сумма в ₸<input name="amount" type="number" min="1" required></label><label>Номер квитанции<input name="receipt" maxlength="100" required></label><button>Записать</button></form></details></section></template></main>
+<footer id="notice" role="status"></footer><script>
+const $=id=>document.getElementById(id);
+$('exit').onclick=async()=>{await fetch('/logout',{method:'POST'});location.replace('/')};
+async function load(){
+ const res=await fetch('/manage/companies');
+ if(res.status===403){location.reload();return}
+ if(!res.ok){$('notice').textContent='Не удалось загрузить компании';return}
+ const items=await res.json();
+ $('stats').textContent=items.length?'Активны '+items.filter(x=>x.active).length+' из '+items.length+' · Учтено оплат на '+items.reduce((s,x)=>s+x.paid_kzt,0)+' ₸':'Когда компания зарегистрируется, здесь появится её кабинет.';
+ $('shops').replaceChildren();
+ for(const m of items){
+   const el=$('row').content.firstElementChild.cloneNode(true);
+   el.querySelector('h2').textContent=m.name+' · '+(m.active?'Активна':'Приостановлена');
+   el.querySelector('p').textContent=m.email+' · '+(m.bot_name?'@'+m.bot_name:'Без Telegram');
+   el.querySelector('div').textContent='Заявок '+m.total+' · В очереди '+m.waiting+' · Токенов за месяц '+m.tokens+' · Запросов к ИИ '+m.attempts+' · Оплаты '+m.paid_kzt+' ₸';
+   const [plan,pay]=el.querySelectorAll('form');
+   for(const key of ['expires','token_limit'])plan.elements[key].value=m[key];
+   plan.elements.blocked.checked=m.blocked;
+   for(const form of [plan,pay])form.onsubmit=async e=>{
+     e.preventDefault();
+     const data=Object.fromEntries(new FormData(form));
+     if(form===plan)data.blocked=plan.elements.blocked.checked;
+     const button=form.querySelector('button');button.disabled=true;
+     try{
+       const r=await fetch('/manage/companies/'+m.id+(form===pay?'/payments':''),{method:form===pay?'POST':'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+       if(!r.ok)throw Error(r.status===409?'Такая квитанция уже учтена':'Ошибка сохранения');
+       $('notice').textContent='Сохранено';await load();
+     }catch(err){$('notice').textContent=err.message}finally{button.disabled=false}
+   };
+   $('shops').append(el);
+ }
+}
+load();
+</script></body></html>

@@ -16,3 +16,12 @@ __pycache__/
 data/external/
 data/*results*.csv
 data/pilot_log.csv
+.env.pilot
+.env.saas*
+supportflow-saas.tar.gz
+supportflow-pilot.tar.gz
+data/sulpak_catalog.json
+data/external_results_*.checkpoint.jsonl
+data/external_results_*.manifest.json
+data/external_summary_llm_*.json
+backups/

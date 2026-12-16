@@ -1,0 +1,12 @@
+SupportFlow AI MVP 0.2 local verification
+20/20 pytest tests passed (11 existing + 9 new). Provider and embedding integrations mocked; no live Groq or actual E5 inference.
+Synthetic smoke: 21/21 classification; 21 synthetic examples, local rules only.
+External evaluation: 800/800, lexical rules only, original fictional retail knowledge. No pooled accuracy. Bitext is single-intent and duplicates; Real IT has no mapped categories. These are development regression checks, not independent validation.
+                         v0.1 rules       v0.2 lexical
+Bitext mapped           194/200          178/200
+Kazakh mapped           13/16            12/16
+Russian mapped          84/84            84/84
+Kazakh language         183/200          184/200
+With source (not proven relevant): Real IT 59 -> 49; Bitext 199 -> 181; Kazakh 76 -> 41; Russian 159 -> 114.
+Conservative retrieval reduces coverage and reduces coarse classification performance on two datasets. Actual semantic reranking remains to be evaluated; no improvement claim is justified.
+Resume on completed 800-record run verified without duplication. Partial interrupted-run recovery not separately exercised.

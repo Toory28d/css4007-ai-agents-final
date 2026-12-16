@@ -1,0 +1,43 @@
+services:
+  supportflow:
+    build: .
+    user: "10001:10001"
+    restart: unless-stopped
+    env_file:
+      - path: .env.pilot
+        required: false
+    environment:
+      MODE: live
+      FORWARDED_ALLOW_IPS: "*"
+      DB_PATH: /state/supportflow.sqlite3
+      TELEGRAM_DEMO_ENABLED: "false"
+      SULPAK_CATALOG: "false"
+      BACKUP_DIR: /state/backups
+      OPERATOR_PASSWORD: ${OPERATOR_PASSWORD:?Set OPERATOR_PASSWORD}
+    volumes:
+      - supportflow_data:/state
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      supportflow:
+        condition: service_healthy
+    environment:
+      SUPPORTFLOW_DOMAIN: ${SUPPORTFLOW_DOMAIN:?Set SUPPORTFLOW_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - proxy_config:/config
+volumes:
+  supportflow_data:
+  certificates:
+  proxy_config:

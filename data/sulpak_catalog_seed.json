@@ -1,0 +1,92 @@
+{
+  "price_currency": "KZT",
+  "price_city": "Алматы",
+  "stock_type": "simulated",
+  "products": [
+    {
+      "name": "Смартфон Samsung Galaxy S26 Ultra 12/512GB Black",
+      "sku": "650688",
+      "category": "smartphones",
+      "price_kzt": 819890,
+      "old_price_kzt": 999990,
+      "price_city": "Алматы",
+      "url": "https://www.sulpak.kz/g/smartfoniy-samsung-galaxy-s26-ultra-5g-512gb-black-sm-s948bzkcskz",
+      "observed_at": "2026-12-10",
+      "source": "official_product_page_web_snapshot",
+      "specs": {
+        "RAM": "12 GB",
+        "Storage": "512 GB",
+        "Battery": "5000 мАч",
+        "Display": "Dynamic AMOLED 2X"
+      }
+    },
+    {
+      "name": "Смартфон Apple iPhone 18 Pro 12/256GB Burgundy",
+      "sku": null,
+      "category": "smartphones",
+      "price_kzt": 849990,
+      "old_price_kzt": null,
+      "price_city": "Алматы",
+      "url": "https://www.sulpak.kz/g/smartfoniy-apple-iphone-18-pro-256gb-burgundy-mjrr4hxa",
+      "observed_at": "2026-12-10",
+      "source": "official_product_page_web_snapshot",
+      "specs": {
+        "RAM": "12 GB",
+        "Storage": "256 GB",
+        "Battery": "4056 мАч",
+        "Display": "Super Retina XDR"
+      }
+    },
+    {
+      "name": "Смартфон Apple iPhone 17 Pro Max 12/256GB Cosmic Orange",
+      "sku": null,
+      "category": "smartphones",
+      "price_kzt": 805990,
+      "old_price_kzt": 830990,
+      "price_city": "Алматы",
+      "url": "https://www.sulpak.kz/g/smartfoniy-apple-iphone-17-pro-max-256gb-cosmic-orange-mfyn4hxa",
+      "observed_at": "2026-12-10",
+      "source": "official_product_page_web_snapshot",
+      "specs": {
+        "RAM": "12 GB",
+        "Storage": "256 GB",
+        "Battery": "5088 мАч",
+        "Display": "OLED Super Retina XDR Display"
+      }
+    },
+    {
+      "name": "Ноутбук Lenovo LOQ 15ARP10E AMD Ryzen 5 150 16GB / SSD 512GB / RTX 3050 6GB / Win 11 Home / 83S000HPRK / R5165SG35W11H",
+      "sku": null,
+      "category": "laptops",
+      "price_kzt": 740990,
+      "old_price_kzt": null,
+      "price_city": "Алматы",
+      "url": "https://www.sulpak.kz/g/noutbuki-lenovo-loq-15arp10e-83s000hprk-r5165sg35w11h",
+      "observed_at": "2026-12-10",
+      "source": "official_category_page_web_snapshot",
+      "specs": {
+        "RAM": "16 GB",
+        "SSD": "512 GB",
+        "GPU": "RTX 3050 6GB",
+        "CPU": "Ryzen 5 150"
+      }
+    },
+    {
+      "name": "LED телевизор LG 43UA73006LA",
+      "sku": "635882",
+      "category": "tv",
+      "price_kzt": 179990,
+      "old_price_kzt": 224990,
+      "price_city": "Алматы",
+      "url": "https://www.sulpak.kz/g/televizoriy-lg-43ua73006la",
+      "observed_at": "2026-12-10",
+      "source": "official_product_page_web_snapshot",
+      "specs": {
+        "Diagonal": "43″",
+        "Resolution": "3840x2160",
+        "Smart TV": "Да",
+        "HDMI": "3"
+      }
+    }
+  ]
+}

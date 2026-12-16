@@ -1,0 +1,10 @@
+{$SUPPORTFLOW_DOMAIN} {
+    request_body {
+        max_size 4MB
+    }
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+    }
+    reverse_proxy supportflow:8000
+}
