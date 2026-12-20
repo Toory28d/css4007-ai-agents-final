@@ -1,49 +1,50 @@
 # SupportFlow AI — MVP 0.6
 
-**Несколько компаний.** [Локальный запуск с PostgreSQL и регистрацией](SAAS.md) работает на http://localhost:8140/. Кабинет владельца доступен на http://localhost:8140/owner. Ниже описано отдельное демо для одной компании.
-**Автор проекта: Essaulov Denis.** Самостоятельный учебный MVP, не production SaaS.
+**Looking for the CSS 4007 project?** Open the [Python triage agent on main](https://github.com/Toory28d/css4007-ai-agents-final/blob/main/README.md) for the code, tests and English defense materials. This branch contains the original SupportFlow application.
 
-## Быстрая демонстрация
+**Author:** Essaulov Denis. This educational prototype includes a [multi-company setup with PostgreSQL and registration](SAAS.md). Open the [local application](http://localhost:8140/) or the [owner dashboard](http://localhost:8140/owner). The instructions below cover the separate single-company demo.
 
-После установки зависимостей запустите `python preview.py`. Временная база содержит пример цветочной мастерской, каталог и ответы на русском и казахском. [Кабинет](http://127.0.0.1:8137/) и [клиентский чат](http://127.0.0.1:8137/chat) работают до остановки процесса. Мессенджеры отключены.
+## Quick demo
 
-### Telegram в демо компании
+Install the dependencies in section 2, then run `python preview.py`. A temporary database contains a sample flower shop, a catalog and replies in Russian and Kazakh. The [dashboard](http://127.0.0.1:8137/) and [customer chat](http://127.0.0.1:8137/chat) stay available until you stop the process. Messaging integrations are off by default.
 
-**Открытый бот.** Команда `python preview.py --port 8138 --public-telegram` запускает ответы всем, кто пишет боту в личном чате. Привязка и команда согласия не нужны. При включённых автоответах и ИИ обращения могут расходовать баланс OpenAI с первого вопроса. Команда `/local` отключает ИИ для этого чата до перезапуска бота, `/ai` включает снова. Группы игнорируются. Лимиты общие для бота, до 30 сообщений и пяти попыток обращения к OpenAI в минуту. Не запускайте второй процесс с тем же токеном.
+### Telegram demo
 
-В демо цветочной мастерской включён фильтр `florist`. Простые вопросы о розах и тюльпанах получают цены из каталога. Вопросы о погоде и сообщения без признаков запроса о магазине получают локальную подсказку. Локальные ответы не расходуют лимит OpenAI. Для восстановления истории демо добавьте `--resume backups/имя-копии.sqlite3`. Каталог и настройки загрузятся из preview.py.
+**Public mode.** Run `python preview.py --port 8138 --public-telegram` to answer anyone who messages the bot privately. Users can start without linking a chat or sending a consent command. If automatic replies and AI are enabled, the first question may incur OpenAI charges. Use `/local` to disable AI for that chat until restart and `/ai` to re-enable it. The bot ignores groups. All chats share limits of 30 messages and five OpenAI attempts per minute. Only one process should use the token.
 
-**Приватный режим для одного чата**
+The flower shop uses the `florist` filter. Simple questions about roses and tulips get catalog prices. Weather questions and unrelated messages receive a local prompt. These replies use no OpenAI tokens. To restore demo history, add `--resume backups/backup-name.sqlite3`. The preview loads its catalog and settings from `preview.py`.
 
-Запустите `python preview.py --port 8138 --telegram` вместо обычной демонстрации. Приложение использует long polling и отправляет **реальные ответы** в личные чаты. Публичный адрес сервера не требуется. Боту нужен свободный токен без зарегистрированного вебхука и без другого процесса polling. Кабинет доступен на http://127.0.0.1:8138/. База временная. Запуск без `--telegram` оставляет мессенджеры выключенными.
+**Private mode for one chat**
 
-В файле `.env` укажите `TELEGRAM_BOT_TOKEN`. Откройте кабинет и нажмите «Подключить мой Telegram», затем «Запустить» в Telegram. Одноразовая ссылка действует 10 минут. Не пересылайте её другим людям. Бот отвечает только привязанному личному чату независимо от TELEGRAM_PUBLIC_ACCESS. После перезапуска потребуется новая привязка. Для автоматических ответов нужны `TELEGRAM_AUTO_REPLY=true` и включённый Telegram в настройках компании. Для Luna также нужны `TELEGRAM_DEMO_ALLOW_LLM=true`, ключ OpenAI и включённый диалог с ИИ.
+Run `python preview.py --port 8138 --telegram`. Long polling delivers **real replies** to a private chat without a public server URL. Use a token with no active webhook or other polling process. Open the [dashboard](http://127.0.0.1:8138/). The database is temporary. Omit both Telegram flags to keep messaging disabled.
 
-После привязки в Telegram отправьте `/agree` для включения OpenAI. До согласия работают шаблоны и оператор. `/local`, повторный `/start`, перезапуск и истечение 24 часов сбрасывают согласие. В запрос к модели попадают только реплики текущей сессии. При превышении пяти кандидатов на ИИ за минуту действует локальная обработка. При достижении 30 сообщений в минуту на бота лишние сообщения пропускаются. В режиме демо не используйте персональные данные.
+Set `TELEGRAM_BOT_TOKEN` in `.env`. Select **Connect my Telegram** in the dashboard, then **Start** in Telegram. Keep the single-use link private. It expires after ten minutes. Only the linked private chat receives replies, regardless of `TELEGRAM_PUBLIC_ACCESS`. Link again after a restart. Automatic replies require `TELEGRAM_AUTO_REPLY=true` and Telegram enabled in company settings. Luna also requires `TELEGRAM_DEMO_ALLOW_LLM=true`, an OpenAI key and AI chat enabled.
 
-### Диалог через OpenAI
+After linking, send `/agree` to enable OpenAI. Until then, templates and human support remain available. Consent expires after 24 hours and resets on `/local`, a new `/start` or restart. Only messages from the current session enter the model request. After five eligible requests per minute, the bot handles further questions locally. It skips messages beyond the shared 30-message limit. Use synthetic data in the demo.
 
-В `.env` укажите `OPENAI_MODEL=gpt-6-luna`, `OPENAI_MODEL=gpt-5-nano` или `OPENAI_MODEL=gpt-5.4-nano` в зависимости от доступа проекта. При отсутствии параметра используется gpt-6-luna. Смена модели влияет на стоимость и выполняется вручную.
+### OpenAI chat
 
-Для локального демо вставьте ключ после `OPENAI_API_KEY=` в файле `.env` и обновите страницу чата. В демо непустой ключ включает платные запросы независимо от ALLOW_EXTERNAL_LLM. Новый ключ читается без перезапуска. Для проверки спросите «Помоги выбрать подарок маме», затем «До 15 тысяч». Точные фразы из правил обслуживаются локально. При отсутствии ключа или ошибке API свободные вопросы переходят оператору.
+Set `OPENAI_MODEL` in `.env` according to project access. The demo accepts `gpt-6-luna`, `gpt-5-nano` or `gpt-5.4-nano` and defaults to `gpt-6-luna`. Changing the model is a manual decision that can affect costs.
 
-В обычном запуске нужны `OPENAI_API_KEY`, `ALLOW_EXTERNAL_LLM=true`, галочка GPT-6 Luna и выбранный канал в настройках компании. После изменения переменных перезапустите приложение. Ключ Groq оставьте отдельно в `LLM_API_KEY`. Режим черновиков вне выбранных каналов использует прежнюю конфигурацию.
+For the local preview, set `OPENAI_API_KEY` in `.env` and refresh the chat page. **A nonempty key enables paid requests in the preview regardless of `ALLOW_EXTERNAL_LLM`.** The preview reads the key without a restart. Try “Help me choose a gift for my mother,” then “Up to 15,000 tenge.” Exact rule matches stay local. Without a key or when the API fails, open-ended questions go to an operator.
 
-[Настройка пилота и развёртывание](DEPLOY.md)
+For a standard launch, configure `OPENAI_API_KEY` and `ALLOW_EXTERNAL_LLM=true`, enable GPT-6 Luna and select the channel in company settings. Restart after editing environment variables. Keep the Groq key in `LLM_API_KEY`. Draft mode outside selected channels keeps its existing configuration.
 
-## 1. Что делает проект
-SupportFlow принимает текстовые обращения через вебхуки Telegram и WhatsApp. Оператор видит категорию, приоритет, источники и черновик ответа. В кабинете можно изменить ответ, подтвердить отправку или отклонить заявку. Действия записываются в журнал.
+[Pilot setup and deployment](DEPLOY.md)
 
-- Веб-форма в режиме `demo` создаёт тестовые заявки с имитацией отправки. Это форма в кабинете оператора. Для клиентов есть отдельный чат по адресу `/chat`, который встраивается через `/widget.js`. Даже в демо отправленный оператором ответ видит посетитель чата.
-- [Telegram-демо](TELEGRAM_SETUP.md) при включённом `TELEGRAM_DEMO_ENABLED` отправляет **реальные сообщения**. [Правила Sulpak](AUTOPILOT_V05.md) относятся только к этому демо. Для своего бизнеса откройте «Компания и автоответы».
-- В режиме `live` оператор подтверждает ответы за исключением явно включённых правил компании. При запуске используйте один процесс на файл SQLite. После перезапуска заявки в обработке переходят на ручную проверку, а незавершённые отправки получают статус `send_uncertain`. Проверьте результат у провайдера до повторной отправки.
-- Распознанные возвраты, жалобы и задержки доставки получают высокий приоритет. Они идут первыми в очереди на проверку. Правила основаны на совпадениях текста и могут пропустить нетипичную формулировку.
-- Правки оператора сохраняются в памяти вкладки при автообновлении и переключении заявок. Перезагрузка страницы или закрытие вкладки удаляет несохранённые изменения.
+## 1. What SupportFlow does
+SupportFlow receives text tickets through Telegram and WhatsApp webhooks. Operators see the category, priority, sources and a draft response. They can edit and approve a reply or reject the ticket. The application logs their actions.
 
-Стек проекта включает Python, FastAPI, SQLite, HTML, CSS, JavaScript и httpx. Внешняя LLM подключается отдельно через OpenAI-совместимый API.
+- In `demo` mode, the operator form simulates outbound messages. Customers use the separate `/chat` page, which can be embedded through `/widget.js`. Chat visitors can see operator replies even during a demo.
+- The [Telegram demo](TELEGRAM_SETUP.md) sends **real messages** when `TELEGRAM_DEMO_ENABLED` is on. The [Sulpak rules](AUTOPILOT_V05.md) apply only to this demo. Configure your own rules under **Company and automatic replies**.
+- In `live` mode, an operator approves replies unless the company explicitly enables an automatic rule. Run one process per SQLite file. After a restart, in-progress tickets return to manual review. Unfinished sends receive `send_uncertain`. Check the provider before retrying.
+- Recognized returns, complaints and delivery delays go to the front of the review queue. Text matching can miss unusual wording.
+- The browser tab retains edits during automatic refreshes and ticket changes. Reloading the page or closing the tab discards unsaved changes.
 
-## 2. Запуск Windows PowerShell
-Распакуй ZIP, открой папку `SupportFlow_MVP` в PyCharm или PowerShell. Python 3.11–3.13.
+The application uses Python, FastAPI, SQLite, HTML, CSS, JavaScript and httpx. An optional external model connects through an OpenAI-compatible API.
+
+## 2. Windows PowerShell setup
+Extract the ZIP and open the project directory in PyCharm or PowerShell. Use Python 3.11–3.13.
 
 ```powershell
 python -m venv .venv
@@ -52,67 +53,67 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 .\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
-Открой http://127.0.0.1:8000 . API: http://127.0.0.1:8000/docs .
+Open the [application](http://127.0.0.1:8000) or [API documentation](http://127.0.0.1:8000/docs).
 
-В демо введите «Как вернуть товар?» или «Тапсырысым қайда?». Выберите канал. Откройте заявку, разверните источники, проверьте/измените ответ. Подтвердите: статус `simulated`, сообщение НЕ отправляется. Создайте ещё одну заявку и отклоните её. Добавьте документ через форму или загрузите TXT/MD/PDF (текстовый PDF, до 3 MB/30 страниц, без OCR). При отключённой LLM новые документы находятся, но черновик без заранее заданного ответа будет общим уточнением: оператор использует показанный источник.
+Try “How do I return an item?” or “Where is my order?” in the demo form. Select a channel, open the ticket, expand the sources and review the draft. Approval sets the status to `simulated` without sending a message. Create another ticket and reject it. Add a document through the form or upload TXT, Markdown or a text-based PDF. The PDF limit is 3 MB and 30 pages. Scanned pages require separate OCR. With the model disabled, the system can retrieve a new document but may draft a generic clarification if no predefined answer exists. Use the displayed source to compose the reply.
 
-Docker — альтернатива (не проверен сборкой здесь):
+Alternatively, use Docker. This setup has not been verified here.
 ```powershell
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
- docker compose up --build
+docker compose up --build
 ```
 
-## 3. Подключение LLM (необязательно)
-В `.env` укажите `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`, `ALLOW_EXTERNAL_LLM=true`. Выберите модель, которая доступна вашему провайдеру и поддерживает Chat Completions. Например, для Groq base URL `https://api.groq.com/openai/v1`; модель выберите в консоли Groq. Не публикуйте ключи. При ошибке API или невалидном JSON система возвращается к правиловому черновику и показывает ошибку. Для расчёта стоимости задайте актуальные цены на 1 млн входных/выходных токенов в `LLM_INPUT_USD_PER_M`, `LLM_OUTPUT_USD_PER_M`. Стоимость считается по usage ответа API, не по придуманным числам. У некоторых провайдеров/моделей расход может включать и другие компоненты; это оценка.
+## 3. Optional language model
+Set `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` and `ALLOW_EXTERNAL_LLM=true` in `.env`. Select a model that supports Chat Completions. For Groq, use `https://api.groq.com/openai/v1` and choose a model in the provider console. Keep keys private. API failures or invalid JSON trigger a rule-based draft and an error notice. For cost estimates, set `LLM_INPUT_USD_PER_M` and `LLM_OUTPUT_USD_PER_M` to the provider’s prices per million tokens. The estimate uses reported token usage and may exclude other charges.
 
-LLM получает текст заявки и найденные документы; примитивная маскировка длинных номеров и e-mail не гарантирует обезличивание. Используйте только синтетические или разрешённые данные. Проверяйте договоры, законодательство, место хранения/обработки и права доступа до работы с реальными данными. Любой сгенерированный ответ требует проверки человеком; наличие ID источника не доказывает фактическую корректность.
+The model receives ticket text and retrieved documents. Basic masking of long numbers and email addresses cannot guarantee anonymity. Use synthetic or authorized data only. Review agreements, legal requirements, processing locations and access controls before using real records. Have a human verify generated replies, including those with source IDs.
 
-## 4. Данные
-- `data/knowledge.json`: 6 вымышленных правил магазина с RU/KK/EN ответами.
-- `data/evaluation.jsonl`: 21 оригинальный синтетический тест. Эти случаи составлены вместе с правилами, поэтому не являются независимым benchmark.
-- `data/SOURCES.md`: внешние источники, статус лицензий и происхождения.
-- `scripts/download_datasets.py`: загрузка до 200 записей из каждого набора (можно изменить лимит). Нужны интернет и `datasets`.
+## 4. Data
+- `data/knowledge.json` contains six fictional shop policies with Russian, Kazakh and English replies.
+- `data/evaluation.jsonl` contains 21 synthetic cases written alongside the rules. They cannot serve as an independent benchmark.
+- `data/SOURCES.md` documents external sources, license status and provenance.
+- `scripts/download_datasets.py` downloads up to 200 records per dataset by default. It requires internet access and the `datasets` package.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install datasets
 .\.venv\Scripts\python.exe scripts/download_datasets.py --limit 200
 ```
-Файлы будут в `data/external/`. В этой среде загрузка не удалась (DNS недоступен), скрипт не проверен на реальных датасетах. Перед использованием проверьте схему, лицензию и персональные данные. Исторические обращения не следует импортировать в фактическую базу знаний магазина. Реальные документы бизнеса загружайте после согласия. Не выдавайте публичные правила других компаний за партнёрство.
+Downloads go to `data/external/`. A previous DNS failure prevented verification on real datasets. Check the schema, license and personal information before use. Keep historical tickets out of the shop’s actual knowledge base. Obtain permission before uploading business documents. Public policies from other companies do not imply a partnership.
 
-## 5. Проверки
+## 5. Tests and evaluation
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe evaluate.py
-# после подключения LLM:
+# After configuring the model
 .\.venv\Scripts\python.exe evaluate.py --llm
 ```
-Результаты `data/evaluation_results.csv`: эталонная категория, прогноз, язык, источники, машинная задержка, токены и стоимость, если задана. Внешний LLM-режим не проверялся. В тестах реальный вызов мессенджеров заменён заглушками.
+`data/evaluation_results.csv` records expected and predicted categories, language, sources, processing latency, tokens and estimated cost when configured. The external model evaluation remains unverified. Tests use messaging stubs.
 
-Для оценки бизнеса используйте `data/pilot_log.csv` и `PILOT.md`. Не путайте задержку алгоритма с временем оператора.
+Use `data/pilot_log.csv` and `PILOT.md` for business evaluation. Measure operator time separately from processing latency.
 
-## 6. Реальные каналы (только после локального теста)
-Нужны согласованный тестовый аккаунт, HTTPS endpoint и секреты. Не публикуйте приложение в интернет как production: это учебный single-workspace MVP. Для отдельной компании используйте отдельный экземпляр и отдельную базу.
+## 6. Live channels after local testing
+Use an authorized test account, an HTTPS endpoint and private credentials. This single-workspace demo needs additional safeguards before public deployment. Use a separate instance and database for each business.
 
-1. Остановите демо. Укажите `MODE=live`, новый `OPERATOR_PASSWORD` длиной >=16 (логин `operator`), оставьте `DB_PATH` unset для отдельной live DB. Заполните только необходимые секреты. Не используйте демо-документы в live. Загрузите разрешённые документы через панель. По умолчанию LLM отключена. Для внешних вебхуков требуется публичный HTTPS (reverse proxy с TLS; webhook paths only публичны, панель под HTTPS/auth, желательно VPN). Обычный localhost Meta/Telegram не достигнут.
-2. Telegram: создайте бота через @BotFather, положите токен и случайный `TELEGRAM_WEBHOOK_SECRET` в `.env`, разрешённые символы A–Z, a–z, 0–9, `_` и `-`. После запуска HTTPS сервера зарегистрируйте webhook (в PowerShell подставьте свои значения локально):
+1. Stop the demo. Set `MODE=live` and a fresh `OPERATOR_PASSWORD` of at least 16 characters for the `operator` login. Leave `DB_PATH` unset to use a separate live database. Configure only necessary secrets. Upload authorized documents through the dashboard and keep demo documents out of live mode. The model is disabled by default. External webhooks need public HTTPS. Use a reverse proxy with TLS, expose only webhook paths and protect the dashboard with authentication and preferably a VPN. Meta and Telegram cannot reach localhost directly.
+2. Create a Telegram bot through @BotFather. Store the token and a random `TELEGRAM_WEBHOOK_SECRET` in `.env`. The secret may contain letters A–Z and a–z, digits, `_` and `-`. After starting the HTTPS server, register the webhook with your own values locally.
 ```powershell
 $token = 'YOUR_BOT_TOKEN'
 $secret = 'YOUR_RANDOM_WEBHOOK_SECRET'
 $url = 'https://YOUR_HOST/webhooks/telegram'
 Invoke-RestMethod -Method Post -Uri "https://api.telegram.org/bot$token/setWebhook" -ContentType 'application/json' -Body (@{url=$url;secret_token=$secret;allowed_updates=@('message')} | ConvertTo-Json)
 ```
-Откройте бота в личном чате, отправьте текст, подтвердите ответ в панели. Webhook проверяет `X-Telegram-Bot-Api-Secret-Token`. Токен не вставляйте в публичные логи.
-3. WhatsApp: создайте приложение в Meta for Developers с WhatsApp Business Platform. Используйте тестовый номер и разрешённый тестовый телефон получателя. В `.env` заполните `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, `WHATSAPP_VERIFY_TOKEN` (собственный случайный), `META_APP_SECRET` и `META_GRAPH_VERSION` (актуальная версия из панели Meta, например формат vXX.0). Настройте Callback URL `https://YOUR_HOST/webhooks/whatsapp` и Verify token, подпишитесь на `messages`, подключите приложение к WABA. Вебхук проверяет HMAC-SHA256 и phone number ID. Отправьте текст на тестовый номер; подтвердите в панели. Используются только обычные текстовые ответы внутри 24-часового окна обслуживания; шаблоны/платёжные функции не реализованы. Статус `provider_accepted` означает принятие API, а не гарантированную доставку.
-4. При ошибке отправки статус `send_uncertain`; повторно автоматически не отправляем. Проверьте, дошло ли сообщение у провайдера. Учет фактической доставки, очередь повторов, восстановление зависших задач и шаблоны — следующий этап.
+Open the bot in a private chat, send a message and approve the response in the dashboard. The webhook checks `X-Telegram-Bot-Api-Secret-Token`. Keep the bot token out of public logs.
+3. Create a WhatsApp Business Platform app in Meta for Developers. Use a test number and an approved recipient. Configure `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, a random `WHATSAPP_VERIFY_TOKEN`, `META_APP_SECRET` and `META_GRAPH_VERSION` in `.env`. Use the version shown in the Meta dashboard. Set the callback to `https://YOUR_HOST/webhooks/whatsapp`, provide the verification token, subscribe to `messages` and connect the app to the WhatsApp Business Account. The webhook checks HMAC-SHA256 and the phone number ID. Send text to the test number and approve the reply. The implementation supports ordinary text within the 24-hour service window. Templates and payments are unavailable. The `provider_accepted` status confirms API acceptance only.
+4. If sending fails, the application records `send_uncertain` and skips automatic retries. Check delivery with the provider. Delivery tracking, retry queues, stalled task recovery and templates remain future work.
 
-Официальная документация:
+### Official documentation
 - Telegram: https://core.telegram.org/bots/api
 - Meta: https://developers.facebook.com/documentation/business-messaging/whatsapp/overview/
-- Подписи: https://developers.facebook.com/docs/graph-api/webhooks/getting-started/
+- [Webhook signatures](https://developers.facebook.com/docs/graph-api/webhooks/getting-started/)
 - OpenAI Chat Completions: https://platform.openai.com/docs/api-reference/chat/create
 
-## 7. Что пока не реализовано
-Регистрация организаций, изоляция нескольких организаций в одном процессе, отдельные роли операторов, платежи, масштабирование/фоновые очереди, история диалога по клиенту (каждое сообщение — отдельная заявка), вложения мессенджеров, CRM, семантический поиск, обработка сканов, полноценная защита PII, retention/deletion policies, доставка/повтор после сбоя. Live webhooks обрабатываются синхронно; LLM может задерживать ответ webhook, поэтому для production необходим durable queue. Не разворачивайте без доработок безопасности. Это рабочая локальная демонстрация, а не готовый коммерческий продукт.
+## 7. Single-workspace demo limitations
+The standalone demo lacks organization registration and isolation, separate operator roles, payments, background queues, per-customer conversation history, messaging attachments, CRM integration, semantic search and OCR. Each message creates a separate ticket. Personal data protection, retention, deletion and delivery recovery need further work. Live webhooks run synchronously, so a slow model can delay the response. Introduce a durable queue and complete a security review before production deployment.
 
 
 ### Windows UTF-8 fix / Groq
