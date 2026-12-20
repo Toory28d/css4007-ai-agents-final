@@ -1,15 +1,22 @@
-# QoldaWay • Helpdesk Triage Agent
+# QoldaWay Helpdesk Triage Agent
 
 **CSS 4007 · A-level submission · Essaulov Denis**
-A Python agent decides how to handle one synthetic support ticket. A local language model chooses the next tool after each observation. Python controls permissions, limits, execution and verification. All changes stay inside SQLite on this computer.
+
+QoldaWay handles one synthetic support ticket at a time. A local language model chooses the next tool after each observation. Python checks permissions, enforces limits and verifies each change in a local SQLite database.
 
 [Recorded workflow](evidence/workflow.jsonl) • [Results](reports/final-report.md) • [Research talk](reports/paper-talk.md) • [A-level requirements](A.md) • [Original course handout](COURSE.md)
 
-## Slides and offline replay
+## English defense materials
 
-[Agent slides](defense/QoldaWay_Agent.pptx) · [PDF](defense/QoldaWay_Agent.pdf) · [Paper slides](defense/ToolFailBench.pptx) · [PDF](defense/ToolFailBench.pdf)
+| Material | Editable file | Preview |
+| --- | --- | --- |
+| QoldaWay technical defense | [PowerPoint](defense/QoldaWay_Agent.pptx) | [PDF](defense/QoldaWay_Agent.pdf) |
+| ToolFailBench research presentation | [PowerPoint](defense/ToolFailBench.pptx) | [PDF](defense/ToolFailBench.pdf) |
+| Demo commands, speaker notes and panel questions | [Word](defense/Defense_Guide.docx) | [PDF](defense/Defense_Guide.pdf) |
 
-The CLI prints decisions and observations as they happen. For a read-only walkthrough without Ollama, run `python -m agent.replay`. It displays a recorded approval fixture and a denied evaluation case. It never executes recorded actions.
+Both decks include English speaker notes. Start with the [five-step recovery trace](evidence/recovery.jsonl). Python blocked an early assignment, so the agent checked the Billing queue and tried again. A test fixture approved the second proposal in memory.
+
+Run `python -m agent.replay` to compare this recovery with a recorded operator refusal. Replay reads the logs without starting Ollama or executing any actions.
 
 ## Run locally
 
