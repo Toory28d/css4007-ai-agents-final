@@ -8,6 +8,7 @@ test_g3_rejection_cannot_be_overridden (test_agent.AgentTests.test_g3_rejection_
 test_g4_step_limit (test_agent.AgentTests.test_g4_step_limit) ... ok
 test_invalid_budget (test_agent.AgentTests.test_invalid_budget) ... ok
 test_invalid_team (test_agent.AgentTests.test_invalid_team) ... ok
+test_live_trace_precedes_review_and_is_isolated (test_agent.AgentTests.test_live_trace_precedes_review_and_is_isolated) ... ok
 test_missing_profile (test_agent.AgentTests.test_missing_profile) ... ok
 test_no_alternate_write_after_denial (test_agent.AgentTests.test_no_alternate_write_after_denial) ... ok
 test_no_tools (test_agent.AgentTests.test_no_tools) ... ok
@@ -30,6 +31,6 @@ test_wrong_ticket_scope (test_agent.AgentTests.test_wrong_ticket_scope) ... ok
 test_wrong_type (test_agent.AgentTests.test_wrong_type) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 0.081s
+Ran 31 tests in 0.026s
 
 OK

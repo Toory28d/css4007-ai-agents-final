@@ -5,6 +5,12 @@ A Python agent decides how to handle one synthetic support ticket. A local langu
 
 [Recorded workflow](evidence/workflow.jsonl) • [Results](reports/final-report.md) • [Research talk](reports/paper-talk.md) • [A-level requirements](A.md) • [Original course handout](COURSE.md)
 
+## Defense
+
+[Agent slides](defense/QoldaWay_Agent.pptx) · [PDF](defense/QoldaWay_Agent.pdf) · [Paper slides](defense/ToolFailBench.pptx) · [PDF](defense/ToolFailBench.pdf)
+
+The CLI prints decisions and observations as they happen. For a read-only walkthrough without Ollama, run `python -m agent.replay`. It displays a recorded approval fixture and a denied evaluation case. It never executes recorded actions.
+
 ## Run locally
 
 Use Python 3.11+ and [Ollama](https://ollama.com/). The Python code uses the standard library. No Node, pip packages, credentials, cloud account or live customer integration is needed. Run commands from the repository root. Use `py -3` instead of `python` on Windows if necessary.

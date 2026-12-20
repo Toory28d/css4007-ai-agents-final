@@ -32,6 +32,23 @@ class Script:
 
 
 class AgentTests(unittest.TestCase):
+    def test_live_trace_precedes_review_and_is_isolated(self):
+        events = []
+
+        def observe(row):
+            events.append(row["event"])
+            if row["event"] == "observe":
+                row["result"].clear()
+
+        def review(proposal):
+            self.assertIn("observe", events)
+            return True
+
+        result = run(TICKET, Script(READ, WRITE, DONE), self.store, review, on_event=observe)
+        self.assertEqual(events, [row["event"] for row in result["trace"]])
+        self.assertEqual(result["trace"][2]["result"]["team"], "Billing")
+        self.assertEqual(result["status"], "completed")
+
     def setUp(self):
         self.store = Sandbox()
         self.addCleanup(self.store.db.close)

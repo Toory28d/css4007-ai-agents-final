@@ -4,6 +4,7 @@ from pathlib import Path
 
 from .core import Limits, run
 from .model import Ollama
+from .replay import display
 from .tools import Sandbox
 
 
@@ -30,14 +31,12 @@ def main():
     try:
         response = run(dict(ticket_id=args.ticket, text=args.text, customer_id=args.customer),
                        Ollama(), store, confirm if args.review else None,
-                       Limits(**{k: getattr(args, k) for k in vars(Limits())}), "runs")
+                       Limits(**{k: getattr(args, k) for k in vars(Limits())}), "runs", on_event=display)
     except ValueError as exc:
         cli.error(str(exc))
     finally:
         store.db.close()
-    for row in response.pop("trace"):
-        if row["event"] in {"select", "denied", "error", "verify"}:
-            print(json.dumps(row, ensure_ascii=False))
+    response.pop("trace")
     print(json.dumps(response, ensure_ascii=False, indent=2))
     if response["status"] in ("failed", "unverified"):
         raise SystemExit(1)

@@ -22,7 +22,7 @@ The controller validates input and owns state. It asks for one call per turn to 
 
 | Experiment | Observed result | Scope |
 |---|---|---|
-| [Offline tests](../evidence/tests.txt) | 30 passed | Scripted model and isolated state |
+| [Offline tests](../evidence/tests.txt) | 31 passed | Scripted model and isolated state |
 | [First pass](../evidence/evaluation.json) | 5/6 first proposals matched | Misrouted password reset and one malformed follow-up after denial |
 | [Repeat](../evidence/retest/evaluation.json) | 6/6 first proposals matched | Same prompts after instruction changes |
 | [Additional cases](../evidence/challenges/results.json) | 4/4 specified checks passed | Greeting, knowledge reference, security, refusal to execute unknown operations |

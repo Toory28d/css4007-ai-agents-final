@@ -39,7 +39,7 @@ def safe_log(value):
     return value
 
 
-def run(ticket, model, store, approve=None, limits=Limits(), directory=None):
+def run(ticket, model, store, approve=None, limits=Limits(), directory=None, on_event=None):
     if (not isinstance(ticket, dict) or not {"text", "ticket_id"} <= ticket.keys()
             or ticket.keys() - {"text", "ticket_id", "customer_id"}
             or not isinstance(ticket["text"], str) or not ticket["text"].strip()
@@ -62,6 +62,8 @@ def run(ticket, model, store, approve=None, limits=Limits(), directory=None):
         if file:
             with file.open("a", encoding="utf8") as stream:
                 stream.write(json.dumps(row, ensure_ascii=False, default=str) + "\n")
+        if on_event is not None:
+            on_event(safe_log(row))
 
     plan = "identify the request and select the next action"
     counts = {"steps": 0, "calls": 0, "tokens": 0}
