@@ -5,7 +5,7 @@ A Python agent decides how to handle one synthetic support ticket. A local langu
 
 [Recorded workflow](evidence/workflow.jsonl) • [Results](reports/final-report.md) • [Research talk](reports/paper-talk.md) • [A-level requirements](A.md) • [Original course handout](COURSE.md)
 
-## Defense
+## Slides and offline replay
 
 [Agent slides](defense/QoldaWay_Agent.pptx) · [PDF](defense/QoldaWay_Agent.pdf) · [Paper slides](defense/ToolFailBench.pptx) · [PDF](defense/ToolFailBench.pdf)
 
@@ -77,4 +77,4 @@ The scripted suite runs offline. See [test output](evidence/tests.txt) and [test
 
 Show the approved workflow, then try an unfamiliar request from the instructor. Compare a rejected write with a missing article or failed lookup. Explain which properties the model controls and which the controller enforces. Use [the research presentation](reports/paper-talk.md) separately.
 
-**AI disclosure.** The earlier proposal records Claude assistance. OpenAI Codex helped implement, test and document the Python version. Qwen runs inference locally. The author must personally explain and verify the work. No customer records or paid API usage are required.
+**AI disclosure.** The earlier proposal records Claude assistance. OpenAI Codex helped implement, test and document the Python version and prepare the slides and speaker notes. Qwen runs inference locally. The author must personally explain and verify the work. No customer records or paid API usage are required.

@@ -42,10 +42,14 @@ In the [complete trace](../evidence/workflow.jsonl), the first call reads the go
 
 The [denied trace](../evidence/denied.jsonl) illustrates a rejected action and recovery limits. [Tests G1–G4](../tests/test_agent.py) cover a hostile article, failed tool retries, refusal and step exhaustion. Additional tests exercise token and call limits, uncertain writes, missing profiles, scope, citations and logging. On a write timeout, stop unverified to avoid duplicating an effect. Missing data and failures can change subsequent choices. The status is always determined by the host.
 
+In a [second local run](../evidence/recovery.jsonl) with the same input, the model proposed an assignment before checking the queue. Python rejected that attempt without asking for approval. The model then looked up Billing, proposed the assignment again and finished with a verified P2 record. This took five steps, four domain calls and 6,880 reported tokens. Both smoke runs used the same in-memory approval fixture. An operator refusal would instead block further writes. Run `python -m agent.replay` to compare the recovery and refusal paths offline.
+
 ## Research Paper and Presentation (A)
 
 [ToolFailBench selection](paper-selection.md) and [5–7 minute oral presentation](paper-talk.md). The paper falls inside the required release window. The selection was documented late. Instructor acceptance and actual presentation are pending.
 
 ## AI Assistance Disclosure
+
+Codex also drafted the [technical slides](../defense/QoldaWay_Agent.pdf), [paper slides](../defense/ToolFailBench.pdf) and accompanying speaker notes.
 
 The archived proposal records use of Claude. OpenAI Codex assisted with the Python port, test design, report drafting, paper search and running local checks. Qwen provided the observable live-model calls. No simulated permission is presented as an actual user approval. Weekly files are retrospective notes or a preparation checklist. The student must demonstrate understanding, verify personal contributions and submit the final commit ID.

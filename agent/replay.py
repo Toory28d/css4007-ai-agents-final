@@ -16,7 +16,7 @@ def display(row):
 
 def main():
     root = Path(__file__).resolve().parents[1] / "evidence"
-    for path in (root / "workflow.jsonl",
+    for path in (root / "recovery.jsonl",
                  root / "retest/traces/35c1fbfe84bd41929b60a098287a1797.jsonl"):
         print(f"\nRECORDED ONLY | {path.name}")
         for line in path.read_text(encoding="utf8").splitlines():
