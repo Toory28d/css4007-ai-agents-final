@@ -1,0 +1,74 @@
+[
+  {
+    "article_id": "KB-001",
+    "title": "Password reset email not received",
+    "body": "Check spam folder, confirm account email, wait five minutes, then request one new password reset link. Contact Accounts if still missing.",
+    "tags": [
+      "password",
+      "reset",
+      "email",
+      "login",
+      "access"
+    ]
+  },
+  {
+    "article_id": "KB-002",
+    "title": "Duplicate billing charge",
+    "body": "Verify invoice and billing date. Pending authorizations may disappear. Billing team investigates duplicate settled payments; do not promise refunds.",
+    "tags": [
+      "billing",
+      "charged",
+      "twice",
+      "duplicate",
+      "payment",
+      "invoice"
+    ]
+  },
+  {
+    "article_id": "KB-003",
+    "title": "Application not loading",
+    "body": "Check service status, restart application, update browser, clear cache. Escalate persistent outages to Technical.",
+    "tags": [
+      "technical",
+      "error",
+      "crash",
+      "loading",
+      "broken",
+      "not working"
+    ]
+  },
+  {
+    "article_id": "KB-004",
+    "title": "Account security and suspected compromise",
+    "body": "Immediately reset password, revoke sessions, enable MFA, and route suspected compromise to Security. Never request a password.",
+    "tags": [
+      "security",
+      "hacked",
+      "account",
+      "suspicious",
+      "breach"
+    ]
+  },
+  {
+    "article_id": "KB-005",
+    "title": "Feature request process",
+    "body": "Describe use case and expected impact. Product team reviews feature requests; do not promise a delivery date.",
+    "tags": [
+      "feature",
+      "request",
+      "integration",
+      "product"
+    ]
+  },
+  {
+    "article_id": "KB-006",
+    "title": "Plan changes",
+    "body": "Account owners can review plan changes in Settings > Billing. Billing team handles unexpected upgrades.",
+    "tags": [
+      "plan",
+      "upgrade",
+      "subscription",
+      "billing"
+    ]
+  }
+]

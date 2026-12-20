@@ -1,7 +1,6 @@
 .env
 .env.*
 !.env.example
-node_modules/
 .venv/
 venv/
 __pycache__/
@@ -13,3 +12,6 @@ Thumbs.db
 .private/
 *.pem
 *.key
+runs/
+*.sqlite3
+.idea/
