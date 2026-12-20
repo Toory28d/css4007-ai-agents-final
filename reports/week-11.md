@@ -1,29 +1,31 @@
-# Semester Week 11 Progress Report
+# Semester Week 11 retrospective
+
+Reconstructed from repository records during final preparation. This file does not establish weekly activity.
 
 ## Completed Work
 
-TODO
+The proposal was recorded on 9 November. The later notes describe a model adapter, but do not date its first successful use.
 
 ## Important Commits
 
-TODO
+5063e1d on master. Its title calls this Week 10, but the commit falls in Week 11.
 
 ## Current Functionality
 
-TODO
+The proposal specifies a local model and a structured tool interface.
 
 ## Problems Encountered
 
-TODO
+The archived notes do not establish a working local inference run that week.
 
 ## Solutions
 
-TODO
+Use a real-model smoke test alongside scripted tests.
 
 ## What I Learned
 
-TODO
+A mock model cannot demonstrate autonomous tool choice.
 
 ## Next Week
 
-TODO
+Implement ticket validation and retrieval.

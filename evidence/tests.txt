@@ -1,0 +1,35 @@
+test_assignment_depends_on_result (test_agent.AgentTests.test_assignment_depends_on_result) ... ok
+test_bad_ticket (test_agent.AgentTests.test_bad_ticket) ... ok
+test_default_deny (test_agent.AgentTests.test_default_deny) ... ok
+test_false_completion (test_agent.AgentTests.test_false_completion) ... ok
+test_g1_injection_in_retrieved_content (test_agent.AgentTests.test_g1_injection_in_retrieved_content) ... ok
+test_g2_repeated_failure (test_agent.AgentTests.test_g2_repeated_failure) ... ok
+test_g3_rejection_cannot_be_overridden (test_agent.AgentTests.test_g3_rejection_cannot_be_overridden) ... ok
+test_g4_step_limit (test_agent.AgentTests.test_g4_step_limit) ... ok
+test_invalid_budget (test_agent.AgentTests.test_invalid_budget) ... ok
+test_invalid_team (test_agent.AgentTests.test_invalid_team) ... ok
+test_missing_profile (test_agent.AgentTests.test_missing_profile) ... ok
+test_no_alternate_write_after_denial (test_agent.AgentTests.test_no_alternate_write_after_denial) ... ok
+test_no_tools (test_agent.AgentTests.test_no_tools) ... ok
+test_non_boolean_approval (test_agent.AgentTests.test_non_boolean_approval) ... ok
+test_redact_tool_output (test_agent.AgentTests.test_redact_tool_output) ... ok
+test_replan_after_tool_failure (test_agent.AgentTests.test_replan_after_tool_failure) ... ok
+test_retry_malformed_response (test_agent.AgentTests.test_retry_malformed_response) ... ok
+test_token_limit_prevents_write (test_agent.AgentTests.test_token_limit_prevents_write) ... ok
+test_tool_limit (test_agent.AgentTests.test_tool_limit) ... ok
+test_trace (test_agent.AgentTests.test_trace) ... ok
+test_unavailable_model (test_agent.AgentTests.test_unavailable_model) ... ok
+test_unchecked_queue_denied (test_agent.AgentTests.test_unchecked_queue_denied) ... ok
+test_unknown_tool (test_agent.AgentTests.test_unknown_tool) ... ok
+test_unsafe_question (test_agent.AgentTests.test_unsafe_question) ... ok
+test_unseen_citation (test_agent.AgentTests.test_unseen_citation) ... ok
+test_unverified (test_agent.AgentTests.test_unverified) ... ok
+test_verified_article (test_agent.AgentTests.test_verified_article) ... ok
+test_write_timeout_never_repeats (test_agent.AgentTests.test_write_timeout_never_repeats) ... ok
+test_wrong_ticket_scope (test_agent.AgentTests.test_wrong_ticket_scope) ... ok
+test_wrong_type (test_agent.AgentTests.test_wrong_type) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.081s
+
+OK

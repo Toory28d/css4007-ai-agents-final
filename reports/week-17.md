@@ -1,29 +1,31 @@
-# Semester Week 17 Progress Report
+# Semester Week 17 preparation checklist
+
+Reconstructed from repository records during final preparation. This file does not establish weekly activity.
 
 ## Completed Work
 
-TODO
+Preparation checklist only, written before Week 17. No defense or submission is claimed.
 
 ## Important Commits
 
-TODO
+No Week 17 commit claimed. Use git rev-parse HEAD at actual submission.
 
 ## Current Functionality
 
-TODO
+The Python agent and evidence are ready for instructor inspection.
 
 ## Problems Encountered
 
-TODO
+Live model latency may vary. The instructor may provide an unfamiliar case.
 
 ## Solutions
 
-TODO
+Warm the model, show live approval and inspect the saved trace.
 
 ## What I Learned
 
-TODO
+Explain the difference between a proposed action and a verified action.
 
 ## Next Week
 
-TODO
+Record the actual defense and feedback when available.

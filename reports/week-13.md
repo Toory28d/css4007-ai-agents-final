@@ -1,29 +1,31 @@
-# Semester Week 13 Progress Report
+# Semester Week 13 retrospective
+
+Reconstructed from repository records during final preparation. This file does not establish weekly activity.
 
 ## Completed Work
 
-TODO
+No dated Week 13 implementation evidence was located. A later snapshot includes five helpdesk tools.
 
 ## Important Commits
 
-TODO
+No verified commit for 23–29 November. See cb5a48b on master for the later snapshot.
 
 ## Current Functionality
 
-TODO
+The intended operations cover customer context, knowledge, workload, routing and replies.
 
 ## Problems Encountered
 
-TODO
+A model might select a different ticket or an unsupported operation.
 
 ## Solutions
 
-TODO
+The final controller binds the ticket and uses a fixed capability list.
 
 ## What I Learned
 
-TODO
+A restricted interface makes the permission boundary testable.
 
 ## Next Week
 
-TODO
+Connect the individual tools to an iterative controller.

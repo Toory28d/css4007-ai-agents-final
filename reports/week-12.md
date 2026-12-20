@@ -1,29 +1,31 @@
-# Semester Week 12 Progress Report
+# Semester Week 12 retrospective
+
+Reconstructed from repository records during final preparation. This file does not establish weekly activity.
 
 ## Completed Work
 
-TODO
+No dated Week 12 implementation evidence was located. Later notes describe input checks and article lookup.
 
 ## Important Commits
 
-TODO
+No commit verified for this period. The first visible code snapshot is cb5a48b on master, dated 2 December.
 
 ## Current Functionality
 
-TODO
+The capabilities in that later snapshot cannot be independently attributed to Week 12.
 
 ## Problems Encountered
 
-TODO
+Article identifiers can be invented by a model.
 
 ## Solutions
 
-TODO
+The later implementation checks references before proposing an answer.
 
 ## What I Learned
 
-TODO
+An article must be present in the current observations.
 
 ## Next Week
 
-TODO
+Exercise tool registration and error handling.

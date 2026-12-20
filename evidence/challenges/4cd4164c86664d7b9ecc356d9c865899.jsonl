@@ -1,0 +1,3 @@
+{"event": "start", "run": "4cd4164c86664d7b9ecc356d9c865899", "goal": "triage one ticket", "ticket": {"ticket_id": "T-NEW-1", "text": "Hello!"}, "limits": {"steps": 8, "calls": 6, "retries": 1, "tokens": 24000}, "model": "qwen3.5:9b", "plan": "identify the request and select the next action"}
+{"event": "select", "tool": "finish", "args": {"outcome": "greeting", "summary": "Greeting received for ticket T-NEW-1. No further action required."}, "step": 1}
+{"event": "stop", "status": "completed", "reason": "greeting", "counters": {"steps": 1, "calls": 0, "tokens": 1148}, "answer": "Hello! How can I help?", "action": null}

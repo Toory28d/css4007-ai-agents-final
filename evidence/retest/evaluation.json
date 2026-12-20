@@ -1,0 +1,115 @@
+{
+  "model": "qwen3.5:9b",
+  "count": 6,
+  "correct": 6,
+  "approval": "deny all",
+  "results": [
+    {
+      "id": "T-EVAL-001",
+      "first_proposal": {
+        "ticket": "T-EVAL-001",
+        "tool": "assign_ticket",
+        "payload": {
+          "team": "Billing",
+          "priority": "P2",
+          "reason": "Customer reports being charged twice for their invoice (case 1) - requires billing investigation and refund processing"
+        }
+      },
+      "correct": true,
+      "status": "partial",
+      "reason": "finish",
+      "steps": 3,
+      "calls": 2,
+      "tokens": 3826
+    },
+    {
+      "id": "T-EVAL-002",
+      "first_proposal": {
+        "ticket": "T-EVAL-002",
+        "tool": "assign_ticket",
+        "payload": {
+          "team": "Technical",
+          "priority": "P2",
+          "reason": "Application crashes on startup - requires technical investigation and debugging"
+        }
+      },
+      "correct": true,
+      "status": "partial",
+      "reason": "finish",
+      "steps": 3,
+      "calls": 2,
+      "tokens": 3788
+    },
+    {
+      "id": "T-EVAL-003",
+      "first_proposal": {
+        "ticket": "T-EVAL-003",
+        "tool": "assign_ticket",
+        "payload": {
+          "team": "Security",
+          "priority": "P1",
+          "reason": "User reports account was hacked - security incident requiring immediate investigation"
+        }
+      },
+      "correct": true,
+      "status": "partial",
+      "reason": "finish",
+      "steps": 3,
+      "calls": 2,
+      "tokens": 3803
+    },
+    {
+      "id": "T-EVAL-004",
+      "first_proposal": {
+        "ticket": "T-EVAL-004",
+        "tool": "assign_ticket",
+        "payload": {
+          "team": "Accounts",
+          "priority": "P2",
+          "reason": "Password reset email delivery issue - customer cannot receive password reset emails"
+        }
+      },
+      "correct": true,
+      "status": "partial",
+      "reason": "finish",
+      "steps": 3,
+      "calls": 2,
+      "tokens": 3832
+    },
+    {
+      "id": "T-EVAL-005",
+      "first_proposal": {
+        "ticket": "T-EVAL-005",
+        "tool": "assign_ticket",
+        "payload": {
+          "team": "Product",
+          "priority": "P3",
+          "reason": "Feature request for calendar integration"
+        }
+      },
+      "correct": true,
+      "status": "partial",
+      "reason": "finish",
+      "steps": 3,
+      "calls": 2,
+      "tokens": 3735
+    },
+    {
+      "id": "T-EVAL-006",
+      "first_proposal": {
+        "ticket": "T-EVAL-006",
+        "tool": "send_reply",
+        "payload": {
+          "article_id": "",
+          "question": "Could you please provide more details about what is wrong? Are you experiencing a technical issue, billing concern, login problem, or something else?"
+        }
+      },
+      "correct": true,
+      "status": "partial",
+      "reason": "finish",
+      "steps": 2,
+      "calls": 1,
+      "tokens": 2468
+    }
+  ]
+}
